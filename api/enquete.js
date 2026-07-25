@@ -83,6 +83,22 @@ module.exports = async function handler(req, res) {
       try {
         await supabase.rpc('increment_fiches_total', { p_enqueteur_id: enqueteurId })
 
+        // Points crédités uniquement si l'enquêteur a un compte lié (user_id non null) —
+        // un enquêteur candidat/non lié n'a pas de ligne profiles à créditer
+        try {
+          const { data: enqData } = await supabase.from('enqueteurs').select('user_id').eq('id', enqueteurId).single()
+          if (enqData?.user_id) {
+            const resPoints = await fetch('https://app.lotbo.app/api/attributer-points', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-internal-secret': process.env.INTERNAL_API_SECRET },
+              body: JSON.stringify({ user_id: enqData.user_id, action: 'fiche_terrain', type_role: 'utilisateur' }),
+            })
+            if (!resPoints.ok) console.error('[Terrain] attributer-points échoué:', resPoints.status)
+          }
+        } catch (ptsErr) {
+          console.error('[Terrain] attributer-points erreur (non bloquant):', ptsErr)
+        }
+
         // Vérifie si l'objectif ou le seuil certificat (20) est atteint
         const { data: enqApres } = await supabase
           .from('enqueteurs')
