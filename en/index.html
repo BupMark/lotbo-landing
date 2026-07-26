@@ -586,15 +586,24 @@
   chargerStats();
   setInterval(chargerStats, 5 * 60 * 1000);
   document.addEventListener('DOMContentLoaded', function() {
+    let celebrationVille = null;
+    fetch('https://app.lotbo.app/api/classement-villes/etat')
+      .then(r => r.json())
+      .then(d => { celebrationVille = d; })
+      .catch(() => {});
+
     fetch('https://app.lotbo.app/api/top')
       .then(r => r.json())
       .then(data => {
-        document.getElementById('top-villes').innerHTML = data.topVilles.map((v, i) => `
-          <div class="top-row">
-            <span class="top-rank">${i+1}</span>
+        document.getElementById('top-villes').innerHTML = data.topVilles.map((v, i) => {
+          const estCelebration = i === 0 && celebrationVille && celebrationVille.active && v.ville === celebrationVille.ville;
+          return `
+          <div class="top-row"${estCelebration ? ' style="background:rgba(212,168,32,0.12);border-radius:8px;padding-left:8px;"' : ''}>
+            <span class="top-rank"${estCelebration ? ' style="background:var(--or);color:var(--night);"' : ''}>${estCelebration ? '🏆' : i+1}</span>
             <span class="top-name">${v.ville}</span>
             <span class="top-count">${v.count} ${TOP_EVENTS_LABEL}</span>
-          </div>`).join('');
+          </div>`;
+        }).join('');
         document.getElementById('top-orgs').innerHTML = (data.topCategories||[]).map((c, i) => `
           <div class="top-row">
             <span class="top-rank">${i+1}</span>
