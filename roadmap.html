@@ -105,7 +105,7 @@
     .tl-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(200,67,26,.07); color: var(--brique); border: 1px solid rgba(200,67,26,.15); }
 
     /* EN COURS — cards */
-    .encours-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .encours-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
     .encours-card { background: rgba(247,242,232,.04); border: 1px solid rgba(247,242,232,.08); border-radius: 18px; padding: 28px 24px; position: relative; overflow: hidden; transition: border-color .25s; }
     .encours-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--brique), var(--or)); }
     .encours-card:hover { border-color: rgba(200,67,26,.2); }
@@ -277,6 +277,30 @@
           </div>
         </div>
       </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div>
+          <p class="tl-date">Juillet 2026</p>
+          <h3 class="tl-title">Ansanm est en ligne</h3>
+          <div class="tl-tags">
+            <span class="tl-tag">Fil d'activité</span>
+            <span class="tl-tag">Progression</span>
+            <span class="tl-tag">Classement des villes</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div>
+          <p class="tl-date">Juillet 2026</p>
+          <h3 class="tl-title">Sur les stores & présence terrain</h3>
+          <div class="tl-tags">
+            <span class="tl-tag">App Store</span>
+            <span class="tl-tag">Google Play</span>
+            <span class="tl-tag">Réseau d'enquêteurs</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -288,21 +312,15 @@
     <h2 class="section-h2 reveal">Ce qu'on livre cette semaine</h2>
     <div class="encours-grid">
       <div class="encours-card reveal reveal-delay-1">
-        <div class="encours-emoji">🏆</div>
-        <h3 class="encours-title">Badges Wikimedia</h3>
-        <p class="encours-body">Badge spécial pour les contributeurs qui enrichissent LOTBO via Wikimedia Commons.</p>
+        <div class="encours-emoji">🎉</div>
+        <h3 class="encours-title">Communauté & célébrations</h3>
+        <p class="encours-body">Les grands moments de LOTBO mis en lumière — nouvelle ville en tête, badges, jalons partagés par toute la communauté.</p>
         <span class="encours-eta">↗ En développement</span>
       </div>
       <div class="encours-card reveal reveal-delay-2">
-        <div class="encours-emoji">📱</div>
-        <h3 class="encours-title">📱 Play Store & App Store</h3>
-        <p class="encours-body">Publication Google Play Store via TWA + build iOS en cours de validation.</p>
-        <span class="encours-eta">↗ Semaine du 9 juin</span>
-      </div>
-      <div class="encours-card reveal reveal-delay-3">
-        <div class="encours-emoji">🌍</div>
-        <h3 class="encours-title">Tri géolocalisé</h3>
-        <p class="encours-body">Affichage des événements proches de l'utilisateur en priorité, avec rayon personnalisable.</p>
+        <div class="encours-emoji">🔍</div>
+        <h3 class="encours-title">Découverte enrichie</h3>
+        <p class="encours-body">Retrouvez plus facilement le type d'événement qui vous correspond.</p>
         <span class="encours-eta">↗ En développement</span>
       </div>
     </div>
@@ -320,12 +338,6 @@
         <div>
           <h3 class="avenir-title">🤖 IA LOTBO</h3>
           <p class="avenir-body">Un assistant intelligent intégré à la plateforme. Modération automatique, aide à la publication, recommandations personnalisées.</p>
-        </div>
-      </div>
-      <div class="avenir-card reveal">
-        <div>
-          <h3 class="avenir-title">🌍 Ansanm — Espace communautaire</h3>
-          <p class="avenir-body">Progression, badges, fil d'activité, contributeurs de votre ville. La communauté LOTBO se voit et se célèbre.</p>
         </div>
       </div>
       <div class="avenir-card reveal">
