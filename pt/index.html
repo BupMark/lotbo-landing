@@ -175,6 +175,7 @@
     .top-row:last-child{border-bottom:none;}
     .top-rank{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:20px;color:var(--brique);width:26px;flex-shrink:0;}
     .top-name{flex:1;font-size:14px;font-weight:600;color:var(--night);}
+    .top-lien{text-decoration:none;}.top-lien:hover{color:var(--brique,#C8431A);text-decoration:underline;text-underline-offset:3px;}
     .top-count{font-size:12px;color:var(--terre);}
     .cta-section{position:relative;padding:110px 24px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#8B2208 0%,var(--brique) 35%,#E8520A 65%,#A82F10 100%);background-size:300% 300%;animation:gradMove 6s ease infinite;}
     .cta-inner{position:relative;z-index:1;}
@@ -600,7 +601,7 @@
           return `
           <div class="top-row"${estCelebration ? ' style="background:rgba(212,168,32,0.12);border-radius:8px;padding-left:8px;"' : ''}>
             <span class="top-rank"${estCelebration ? ' style="background:var(--or);color:var(--night);"' : ''}>${estCelebration ? '🏆' : i+1}</span>
-            <span class="top-name">${v.ville}</span>
+            <a class="top-name top-lien" href="https://app.lotbo.app/ville/${encodeURIComponent(v.ville)}">${v.ville}</a>
             <span class="top-count">${v.count} ${TOP_EVENTS_LABEL}</span>
           </div>`;
         }).join('');

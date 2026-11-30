@@ -658,6 +658,8 @@
       font-size: 20px; color: var(--brique); width: 26px; flex-shrink: 0;
     }
     .top-name { flex: 1; font-size: 14px; font-weight: 600; color: var(--night); }
+    .top-lien { text-decoration: none; }
+    .top-lien:hover { color: #C8431A; text-decoration: underline; text-underline-offset: 3px; }
     .top-count { font-size: 12px; color: var(--terre); }
 
     /* ── CTA FINAL — Dégradé rouge flamboyant ── */
@@ -1301,7 +1303,7 @@
           return `
           <div class="top-row"${estCelebration ? ' style="background:rgba(212,168,32,0.12);border-radius:8px;padding-left:8px;"' : ''}>
             <span class="top-rank"${estCelebration ? ' style="background:var(--or);color:var(--night);"' : ''}>${estCelebration ? '🏆' : i+1}</span>
-            <span class="top-name">${v.ville}</span>
+            <a class="top-name top-lien" href="https://app.lotbo.app/ville/${encodeURIComponent(v.ville)}">${v.ville}</a>
             <span class="top-count">${v.count} événements</span>
           </div>`;
         }).join('');
