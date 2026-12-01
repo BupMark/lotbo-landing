@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /emails/
+Disallow: /scripts/
+Disallow: /terrain
+Disallow: /enquete-2026
+
+Sitemap: https://lotbo.app/sitemap.xml
+Sitemap: https://app.lotbo.app/sitemap.xml
