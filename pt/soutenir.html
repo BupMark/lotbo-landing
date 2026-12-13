@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apoiar a LOTBO — LOTBO</title>
+  <meta name="description" content="A LOTBO é gratuita. Se quiser, você pode fazer uma contribuição voluntária para ajudar a pagar os custos técnicos."/>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
+  <meta name="theme-color" content="#0B0603"/>
+  <link rel="alternate" hreflang="fr" href="https://lotbo.app/soutenir"/>
+  <link rel="alternate" hreflang="en" href="https://lotbo.app/en/soutenir"/>
+  <link rel="alternate" hreflang="es" href="https://lotbo.app/es/soutenir"/>
+  <link rel="alternate" hreflang="pt" href="https://lotbo.app/pt/soutenir"/>
+  <link rel="alternate" hreflang="ht" href="https://lotbo.app/ht/soutenir"/>
+  <link rel="alternate" hreflang="x-default" href="https://lotbo.app/soutenir"/>
+  <meta property="og:title" content="Apoiar a LOTBO — LOTBO"/>
+  <meta property="og:description" content="A LOTBO é gratuita. Se quiser, você pode fazer uma contribuição voluntária para ajudar a pagar os custos técnicos."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="LOTBO"/>
+  <meta property="og:url" content="https://lotbo.app/pt/soutenir"/>
+  <meta property="og:image" content="https://lotbo.app/og-home.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:site" content="@Lotboapp"/>
+  <meta name="twitter:image" content="https://lotbo.app/og-home.jpg"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --night:   #0B0603;
+      --night2:  #110C08;
+      --brique:  #C8431A;
+      --brique2: #FF5A1F;
+      --or:      #D4A820;
+      --creme:   #F7F2E8;
+      --terre:   #8C5A40;
+      --brume:   #E8E0D0;
+      --border:  rgba(247,242,232,0.08);
+      --glass:   rgba(247,242,232,0.04);
+      --glass2:  rgba(247,242,232,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--night); color: var(--creme); line-height: 1.6; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 14px 48px; background: rgba(11,6,3,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: 24px; color: var(--creme); flex-shrink: 0; }
+    .nav-logo span { color: var(--brique); }
+    .nav-links { display: flex; gap: 28px; flex: 1; justify-content: center; }
+    .nav-link { font-size: 13px; color: rgba(247,242,232,.45); transition: color .2s; }
+    .nav-link:hover { color: var(--creme); }
+    .nav-link-app { color: var(--brique) !important; border: 1px solid rgba(200,67,26,.3); border-radius: 6px; padding: 4px 12px; }
+    .nav-link-app:hover { background: rgba(200,67,26,.08); color: var(--brique2) !important; border-color: var(--brique); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    .btn-primary { padding: 8px 18px; background: var(--brique); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--creme); transition: all .2s; white-space: nowrap; }
+    .btn-primary:hover { background: var(--brique2); }
+    .nav-hamburger { display: none; background: var(--glass); border: 1px solid var(--border); color: var(--creme); border-radius: 6px; padding: 7px 10px; font-size: 16px; cursor: pointer; }
+    .nav-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 200; background: #0F0A07; border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform .3s ease; display: flex; flex-direction: column; }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .nav-drawer-close { background: none; border: none; color: rgba(247,242,232,.4); font-size: 20px; cursor: pointer; }
+    .nav-drawer-links { display: flex; flex-direction: column; padding: 16px 0; }
+    .nav-drawer-link { font-size: 15px; color: rgba(247,242,232,.7); text-decoration: none; padding: 13px 20px; transition: background .15s; display: block; }
+    .nav-drawer-link:hover { background: var(--glass); color: var(--creme); }
+    .nav-drawer-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .nav-overlay { display: none; position: fixed; inset: 0; z-index: 199; background: rgba(0,0,0,.7); }
+    .nav-overlay.open { display: block; }
+    .lang-switcher{display:flex;align-items:center;gap:6px;background:rgba(247,242,232,0.04);border:1px solid rgba(247,242,232,0.08);border-radius:20px;padding:4px 10px;}
+    .lang-item{font-size:11px;color:rgba(247,242,232,.5);transition:color .2s;white-space:nowrap;padding:2px 4px;border-radius:4px;}
+    .lang-item:hover{color:#F7F2E8;}
+    .lang-item.active{color:#C8431A;font-weight:600;}
+    .nav-drawer-lang{padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(247,242,232,0.08);margin-top:8px;}
+    @media(max-width:768px){nav{padding:12px 16px;}.nav-links{display:none;}.btn-primary{display:none;}.nav-hamburger{display:flex;}.lang-switcher{display:none;}}
+    .hero-contact { position: relative; overflow: hidden; padding: 60px 48px 52px; text-align: center; background: var(--night); }
+    .hero-blobs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .18; }
+    .blob-1 { width: 500px; height: 500px; background: var(--brique); top: -160px; left: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--or); bottom: -140px; right: -60px; }
+    .hero-contact-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 20px; background: rgba(200,67,26,.12); border: 1px solid rgba(200,67,26,.25); font-size: 12px; font-weight: 500; color: var(--brique2); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; animation: fadeUp .5s ease both; }
+    .hero-contact-inner h1 { font-family: 'DM Serif Display', serif; font-style: italic; font-size: clamp(32px, 5vw, 52px); color: var(--creme); line-height: 1.15; margin-bottom: 14px; animation: fadeUp .5s .1s ease both; }
+    .hero-contact-sub { font-size: 16px; color: rgba(247,242,232,.5); max-width: 480px; margin: 0 auto; animation: fadeUp .5s .2s ease both; }
+    @media(max-width:768px){ .hero-contact{ padding: 48px 20px 40px; } }
+    .section-light { background: #F7F2E8; color: #1A1410; padding: 72px 48px; }
+    .section-light-inner { max-width: 1100px; margin: 0 auto; }
+    @media(max-width:768px){ .section-light{ padding: 48px 20px; } }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media(min-width:768px){ .contact-grid{ grid-template-columns: 1.4fr 1fr; gap: 48px; } }
+    .form-card { background: white; border: 1px solid #E8E0D0; border-radius: 16px; padding: 36px; }
+    .form-title { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 22px; color: #1A1410; margin-bottom: 6px; }
+    .form-subtitle { font-size: 13px; color: #8C5A40; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:520px){ .form-row{ grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; font-weight: 500; color: #8C5A40; letter-spacing: .06em; text-transform: uppercase; }
+    .form-group input, .form-group select, .form-group textarea { background: white; border: 1px solid #E8E0D0; border-radius: 8px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: #1A1410; outline: none; transition: border-color .2s; width: 100%; }
+    .form-group select option { background: white; color: #1A1410; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #B8A898; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #C8431A; background: rgba(200,67,26,.03); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; background: #C8431A; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: white; cursor: pointer; box-shadow: 0 4px 20px rgba(200,67,26,.3); transition: all .25s; position: relative; overflow: hidden; margin-top: 4px; }
+    .form-submit::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent); animation: shimmer 3s infinite; }
+    .form-submit:hover { background: #E8520A; box-shadow: 0 6px 28px rgba(200,67,26,.45); transform: translateY(-1px); }
+    .form-note { font-size: 12px; color: #8C5A40; margin-top: 14px; }
+    .form-note a { color: #C8431A; border-bottom: 1px solid rgba(200,67,26,.25); transition: color .15s; }
+    .form-note a:hover { color: #E8520A; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .info-card { background: white; border: 1px solid #E8E0D0; border-radius: 12px; padding: 20px 22px; display: flex; align-items: flex-start; gap: 14px; transition: border-color .2s, box-shadow .2s; }
+    .info-card:hover { border-color: rgba(200,67,26,.3); box-shadow: 0 4px 16px rgba(200,67,26,.1); }
+    .info-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .info-body { min-width: 0; }
+    .info-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #C8431A; margin-bottom: 4px; }
+    .info-value { font-size: 14px; color: #1A1410; font-weight: 500; word-break: break-all; }
+    .info-hint { font-size: 12px; color: #8C5A40; margin-top: 2px; }
+    .delay-card { background: rgba(200,67,26,.08); border: 1px solid rgba(200,67,26,.2); border-radius: 12px; padding: 16px 22px; display: flex; align-items: center; gap: 12px; }
+    .delay-icon { font-size: 20px; }
+    .delay-text { font-size: 13px; color: #1A1410; }
+    .delay-text strong { color: #C8431A; font-weight: 600; }
+    .social-section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8C5A40; margin-bottom: 10px; }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: #1A1410; border: 1px solid #1A1410; color: #F7F2E8; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .social-btn:hover { background: #2A1E16; border-color: #C8431A; color: white; }
+    .section-dark { background: #1A1410; color: #F7F2E8; padding: 72px 48px; }
+    .section-dark-inner { max-width: 1100px; margin: 0 auto; }
+    @media(max-width:768px){ .section-dark{ padding: 48px 20px; } }
+    .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--terre); margin-bottom: 10px; }
+    .section-h2 { font-family: 'DM Serif Display', serif; font-style: italic; font-size: clamp(22px, 3vw, 30px); color: #F7F2E8; margin-bottom: 32px; }
+    .faq-rapide { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media(min-width:768px){ .faq-rapide{ grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+    .faq-rapide-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 24px; transition: border-color .2s, background .2s; }
+    .faq-rapide-card:hover { border-color: rgba(200,67,26,.3); background: rgba(200,67,26,.06); }
+    .faq-rapide-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; background: rgba(200,67,26,.15); color: #FF5A1F; margin-bottom: 10px; }
+    .faq-rapide-q { font-size: 14px; font-weight: 600; color: #C8431A; margin-bottom: 10px; line-height: 1.45; }
+    .faq-rapide-a { font-size: 13px; color: rgba(247,242,232,.55); line-height: 1.6; }
+    .faq-rapide-a a { color: #8C5A40; border-bottom: 1px solid rgba(140,90,64,.3); transition: color .15s; }
+    .faq-rapide-a a:hover { color: var(--brique); }
+    .faq-rapide-a strong { color: #F7F2E8; }
+    footer{ background: #1A1410; border-top: 1px solid rgba(247,242,232,.06); padding: 64px 48px 32px; }
+    .footer-grid{ max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(6,1fr); gap: 32px; margin-bottom: 48px; }
+    .footer-col-title{ font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 14px; color: var(--creme); margin-bottom: 16px; }
+    .footer-col-links{ display: flex; flex-direction: column; gap: 10px; }
+    .footer-store-badges { gap: 10px; }
+    .footer-store-badges img { display: block; width: auto; }
+    .footer-col-link{ font-size: 13px; color: #8C5A40; transition: color .15s; }
+    .footer-col-link:hover{ color: var(--brique); }
+    .footer-bottom{ max-width: 1100px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(247,242,232,.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-logo{ font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: 20px; color: var(--creme); }
+    .footer-logo span{ color: var(--brique); }
+    .footer-note{ font-size: 12px; color: rgba(140,90,64,.6); }
+    @media(max-width:900px){ .footer-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:600px){ footer{ padding: 48px 20px 24px; } .footer-grid{ grid-template-columns: repeat(2,1fr); gap: 24px; } }
+    @media(max-width:375px){ .footer-grid{ grid-template-columns: 1fr; } }
+  </style>
+  <!-- SEO (1er déc. 2026) -->
+  <link rel="canonical" href="https://lotbo.app/pt/soutenir"/>
+  <style>
+    /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
+    .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-soutenir svg { color: #E8620A; flex: none; }
+    .nav-soutenir:hover { background: #C8431A; border-color: #C8431A; color: #fff !important; }
+    .nav-soutenir:hover svg { color: #fff; }
+    .footer-soutenir { color: #E8620A !important; font-weight: 600; }
+    @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
+    @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
+  </style>
+  <style>
+    /* ── SOUTENIR LOTBO (13 déc. 2026) ── */
+    .sou { background: #F7F2E8; color: #1A1410; font-family: 'DM Sans', sans-serif; }
+    .sou-merci { background: #C8431A; color: #fff; text-align: center; font-weight: 600; font-size: 15px; padding: 14px 20px; }
+    .sou-hero { padding: 40px 48px 56px; }
+    .sou-hero-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .sou-photo { position: relative; order: 2; }
+    .sou-photo img { width: 100%; height: 440px; object-fit: cover; object-position: center 40%; border-radius: 28px; }
+    .sou-badge { position: absolute; left: 22px; bottom: -18px; background: #C8431A; color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 9px 16px; box-shadow: 0 8px 20px rgba(200,67,26,.35); }
+    .sou-txt { order: 1; }
+    .sou-eyebrow { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: #8C5A40; margin-bottom: 14px; }
+    .sou h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; margin-bottom: 18px; color: #1A1410; }
+    .sou h1 em { color: #C8431A; font-style: italic; }
+    .sou-txt p { font-size: 17px; line-height: 1.6; color: #5a4a3e; margin-bottom: 28px; max-width: 480px; }
+    .sou-ctas { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .sou-btn { display: inline-block; background: #C8431A; color: #fff; font-weight: 600; font-size: 16px; border-radius: 14px; padding: 15px 26px; transition: background .2s; }
+    .sou-btn:hover { background: #E8620A; }
+    .sou-lien { font-size: 15px; font-weight: 500; color: #1A1410; text-decoration: underline; text-underline-offset: 4px; }
+    .sou-contrib { padding: 8px 20px 64px; }
+    .sou-carte { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #E8E0D0; border-radius: 22px; padding: 30px 28px; box-shadow: 0 14px 34px rgba(26,20,16,.07); }
+    .sou-carte h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 28px; margin-bottom: 4px; }
+    .sou-sous { font-size: 14px; color: #8C5A40; margin-bottom: 18px; }
+    .sou-montants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .sou-m { background: #fff; border: 1.5px solid #E8E0D0; border-radius: 14px; padding: 14px 0; font: 700 17px 'DM Sans', sans-serif; color: #1A1410; cursor: pointer; transition: all .15s; }
+    .sou-m:hover { border-color: #C8431A; }
+    .sou-m.on { border-color: #C8431A; background: #FBEDE6; color: #C8431A; }
+    .sou-autre { display: flex; align-items: center; gap: 10px; border: 1.5px solid #E8E0D0; border-radius: 14px; padding: 4px 16px; margin-bottom: 16px; font-size: 15px; color: #8C5A40; }
+    .sou-autre span:first-child { flex: 1; }
+    .sou-autre input { width: 90px; border: none; outline: none; font: 600 17px 'DM Sans', sans-serif; text-align: right; padding: 10px 0; color: #1A1410; background: transparent; }
+    .sou-autre:focus-within { border-color: #C8431A; }
+    .sou-payer { width: 100%; background: #C8431A; color: #fff; border: none; border-radius: 14px; padding: 17px; font: 700 17px 'DM Sans', sans-serif; cursor: pointer; transition: background .2s; }
+    .sou-payer:hover { background: #E8620A; }
+    .sou-payer:disabled { opacity: .6; cursor: wait; }
+    .sou-erreur { color: #C8431A; font-size: 14px; min-height: 0; margin-top: 8px; text-align: center; }
+    .sou-stripe { text-align: center; font-size: 13px; color: #8C5A40; margin-top: 8px; }
+    .sou-legal { background: #F7F2E8; border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.55; color: #5a4a3e; margin-top: 18px; }
+    .sou-legal a { color: #C8431A; text-decoration: underline; }
+    .sou-ouva { background: #C8431A; color: #fff; padding: 60px 20px 64px; }
+    .sou-ouva-in { max-width: 760px; margin: 0 auto; }
+    .sou-ouva h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 34px; margin-bottom: 6px; }
+    .sou-s { color: #FBD9C8; font-size: 15px; margin-bottom: 22px; }
+    .sou-ordre { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .sou-ordre li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; }
+    .sou-ico { width: 44px; height: 44px; flex: none; border-radius: 12px; background: #fff; color: #C8431A; display: flex; align-items: center; justify-content: center; }
+    .sou-ico svg { width: 24px; height: 24px; }
+    .sou-num { color: #FBD9C8; font-weight: 600; }
+    .sou-ordre b { display: block; font-size: 16px; margin-bottom: 2px; }
+    .sou-ordre li div > span { font-size: 14px; color: #FDE6DA; line-height: 1.5; }
+    .sou-fin { padding: 40px 20px 56px; text-align: center; }
+    .sou-fin p { max-width: 560px; margin: 0 auto; font-size: 16px; line-height: 1.6; color: #5a4a3e; }
+    .sou-fin b { color: #1A1410; }
+    .sou-fondateurs { display: inline-block; margin-top: 18px; border: 1.5px solid #C8431A; color: #C8431A; border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 15px; transition: all .2s; }
+    .sou-fondateurs:hover { background: #C8431A; color: #fff; }
+    @media (max-width: 860px) {
+      .sou-hero { padding: 18px 16px 40px; }
+      .sou-hero-in { grid-template-columns: 1fr; gap: 34px; }
+      .sou-photo { order: 0; }
+      .sou-photo img { height: 290px; border-radius: 22px; }
+      .sou-txt { order: 1; padding: 0 4px; }
+      .sou-carte { padding: 24px 18px; }
+      .sou-ouva { padding: 44px 18px 48px; }
+      .sou-ouva h2 { font-size: 28px; }
+    }
+    /* Grand écran : contribution et « Où va ton soutien » côte à côte */
+    @media (min-width: 1024px) {
+      .sou-hero { padding: 48px 48px 64px; }
+      .sou-photo img { height: 460px; }
+      .sou-duo { max-width: 1196px; margin: 0 auto 8px; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: stretch; }
+      .sou-contrib { padding: 0; display: flex; }
+      .sou-carte { max-width: none; margin: 0; flex: 1; display: flex; flex-direction: column; border-radius: 28px; padding: 40px 36px; }
+      .sou-carte h2 { font-size: 34px; }
+      .sou-legal { margin-top: auto; }
+      .sou-stripe { margin-bottom: 18px; }
+      .sou-ouva { border-radius: 28px; padding: 40px 40px 44px; }
+      .sou-ouva-in { max-width: none; }
+      .sou-ouva h2 { font-size: 34px; }
+      .sou-ordre { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .sou-ordre li { flex-direction: column; gap: 12px; padding: 20px; }
+      .sou-fin { padding: 56px 20px 72px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">lot<span>bo</span></a>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Início</a>
+    <a href="/pt/a-propos" class="nav-link">Sobre</a>
+    <a href="/pt/faq" class="nav-link">FAQ</a>
+    <a href="/pt/contact" class="nav-link">Contato</a>
+    <a href="https://app.lotbo.app" class="nav-link nav-link-app">Abrir o app →</a>
+  </div>
+  <div class="nav-actions">
+    <div class="lang-switcher">
+      <a href="/soutenir" class="lang-item">🇫🇷 FR</a>
+      <a href="/en/soutenir" class="lang-item">🇬🇧 EN</a>
+      <a href="/es/soutenir" class="lang-item">🇪🇸 ES</a>
+      <a href="/pt/soutenir" class="lang-item active">🇧🇷 PT</a>
+      <a href="/ht/soutenir" class="lang-item">🇭🇹 HT</a>
+    </div>
+    <a href="/pt/soutenir" class="nav-soutenir" aria-label="Apoiar"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Apoiar</span></a>
+    <a href="https://app.lotbo.app/login" class="btn-primary">Criar conta →</a>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-header">
+    <a href="/" class="nav-logo">lot<span>bo</span></a>
+    <button onclick="toggleMobileMenu()" class="nav-drawer-close">✕</button>
+  </div>
+  <div class="nav-drawer-links">
+    <a href="/" class="nav-drawer-link">🏠 Início</a>
+    <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Abrir o app</a>
+    <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Criar conta</a>
+    <a href="/pt/soutenir" class="nav-drawer-link">♥ Apoiar a LOTBO</a>
+    <div class="nav-drawer-divider"></div>
+    <a href="/pt/a-propos" class="nav-drawer-link">ℹ️ Sobre</a>
+    <a href="/pt/faq" class="nav-drawer-link">❓ FAQ</a>
+    <a href="/pt/contact" class="nav-drawer-link">✉️ Contato</a>
+    <div class="nav-drawer-lang">
+      <a href="/soutenir" class="lang-item">🇫🇷 FR</a>
+      <a href="/en/soutenir" class="lang-item">🇬🇧 EN</a>
+      <a href="/es/soutenir" class="lang-item">🇪🇸 ES</a>
+      <a href="/pt/soutenir" class="lang-item active">🇧🇷 PT</a>
+      <a href="/ht/soutenir" class="lang-item">🇭🇹 HT</a>
+    </div>
+  </div>
+</div>
+<div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
+
+<main class="sou" lang="pt">
+  <div class="sou-merci" id="souMerci" hidden role="status">♥ Obrigado, recebemos sua contribuição.</div>
+
+  <!-- HERO (clair) -->
+  <section class="sou-hero">
+    <div class="sou-hero-in">
+      <div class="sou-photo">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=75" crossorigin="anonymous" alt="Amigos sentados lado a lado, abraçados, de frente para o mar" width="1200" height="800"/>
+        <span class="sou-badge">♥ Ansanm</span>
+      </div>
+      <div class="sou-txt">
+        <div class="sou-eyebrow">🇭🇹 Nascida em Petit-Goâve · 5 de maio de 2026</div>
+        <h1>Juntos, mantemos a <em>LOTBO gratuita.</em></h1>
+        <p>A LOTBO não vive de publicidade nem de comissões. Sua contribuição, mesmo pequena, ajuda a pagar o que a mantém funcionando.</p>
+        <div class="sou-ctas">
+          <a href="#contribution" class="sou-btn">Eu contribuo</a>
+          <a href="#ou-va" class="sou-lien">Para onde vai o dinheiro?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sou-duo">
+  <!-- CONTRIBUTION (clair) -->
+  <section class="sou-contrib" id="contribution">
+    <div class="sou-carte">
+      <h2>Sua contribuição</h2>
+      <p class="sou-sous">Pagamento único. Escolha um valor ou digite o seu.</p>
+      <div class="sou-montants" role="radiogroup" aria-label="Sua contribuição">
+        <button type="button" class="sou-m" data-m="5" role="radio" aria-checked="false">5 $</button>
+        <button type="button" class="sou-m on" data-m="10" role="radio" aria-checked="true">10 $</button>
+        <button type="button" class="sou-m" data-m="25" role="radio" aria-checked="false">25 $</button>
+        <button type="button" class="sou-m" data-m="50" role="radio" aria-checked="false">50 $</button>
+      </div>
+      <label class="sou-autre"><span>Outro valor</span><input id="souAutre" type="number" inputmode="numeric" min="3" max="500" step="1" placeholder="—"/><span>$</span></label>
+      <button type="button" class="sou-payer" id="souPayer">Apoiar a LOTBO · <span id="souMontant">10</span> $</button>
+      <div class="sou-erreur" id="souErreur" role="alert"></div>
+      <div class="sou-stripe">🔒 Pagamento seguro pela Stripe</div>
+      <p class="sou-legal">Sua contribuição é paga à Bup Mark Ltd, a empresa que edita a LOTBO. Não é uma doação dedutível de impostos. Não dá nenhuma vantagem nem prioridade na LOTBO. Pagou por engano? Escreva para contact@lotbo.app em até 14 dias e devolvemos o valor. <a href="https://app.lotbo.app/cgu">Artigo 22 dos Termos</a></p>
+    </div>
+  </section>
+
+  <!-- OÙ VA TON SOUTIEN (brique) -->
+  <section class="sou-ouva" id="ou-va">
+    <div class="sou-ouva-in">
+      <h2>Para onde vai seu apoio</h2>
+      <p class="sou-s">As primeiras contribuições servem, nesta ordem, para:</p>
+      <ol class="sou-ordre"><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></svg></span><div><b><span class="sou-num">1.</span> O banco de dados</b><span>A renovação do Supabase, que guarda os eventos, as contas e as fotos.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.2 10.5V9a1.8 1.8 0 013.6 0v1.5"/></svg></span><div><b><span class="sou-num">2.</span> Um representante RGPD na União Europeia</b><span>Cerca de 290 € por ano, para que seus dados sejam protegidos pelas regras europeias.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M12 4.5l-.01 0"/><path d="M5 7l-2.5 6a2.5 2.5 0 005 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 005 0z"/></svg></span><div><b><span class="sou-num">3.</span> Um representante DSA na União Europeia</b><span>Cerca de 345 € por ano, exigido pelo Regulamento europeu de Serviços Digitais.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><div><b><span class="sou-num">4.</span> Depois</b><span>A hospedagem, os mapas e os outros custos técnicos da LOTBO.</span></div></li></ol>
+    </div>
+  </section>
+  </div>
+
+  <section class="sou-fin">
+    <p><b>Obrigado.</b> A LOTBO nasceu em Petit-Goâve quase sem nada. Cada contribuição a ajuda a continuar gratuita, para todos.</p>
+    <a href="/supporters" class="sou-fondateurs">Ver nossos Apoiadores Fundadores →</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  var LANGUE = 'pt';
+  var TXT = {"err": "O pagamento não pôde começar. Tente de novo em instantes.", "minmax": "Escolha um valor entre 3 e 500 $.", "loading": "Carregando…", "pay": "Apoiar a LOTBO"};
+  var montant = 10;
+  var btns = document.querySelectorAll('.sou-m');
+  var autre = document.getElementById('souAutre');
+  var payer = document.getElementById('souPayer');
+  var aff = document.getElementById('souMontant');
+  var erreur = document.getElementById('souErreur');
+  function choisir(m) { montant = m; aff.textContent = m; erreur.textContent = ''; }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true'); autre.value = '';
+      choisir(parseInt(b.getAttribute('data-m'), 10));
+    });
+  });
+  autre.addEventListener('input', function () {
+    var v = parseInt(autre.value, 10);
+    btns.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    if (v) choisir(v); else { montant = NaN; aff.textContent = '—'; }
+  });
+  payer.addEventListener('click', async function () {
+    if (!Number.isInteger(montant) || montant < 3 || montant > 500) { erreur.textContent = TXT.minmax; return; }
+    payer.disabled = true; var avant = payer.innerHTML; payer.textContent = TXT.loading;
+    try {
+      var r = await fetch('/api/create-checkout-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'soutien', montant: montant, langue: LANGUE }) });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok || !d.url) throw new Error(d.error || r.status);
+      window.location.href = d.url;
+    } catch (e) {
+      payer.disabled = false; payer.innerHTML = avant; aff = document.getElementById('souMontant'); erreur.textContent = TXT.err;
+    }
+  });
+  if (new URLSearchParams(location.search).get('merci') === '1') document.getElementById('souMerci').hidden = false;
+})();
+</script>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-col-title">LOTBO</div>
+      <div class="footer-col-links">
+        <a href="/pt/a-propos" class="footer-col-link">Sobre</a>
+        <a href="/pt/a-propos" class="footer-col-link">Nossa história</a>
+        <a href="/pt/a-propos" class="footer-col-link">Nascido no Haiti 🇭🇹</a>
+        <a href="/medias-presse" class="footer-col-link">Imprensa</a>
+        <a href="/rejoins-lotbo" class="footer-col-link">Carreiras</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Comunidade</div>
+      <div class="footer-col-links">
+        <a href="/nos-utilisateurs" class="footer-col-link">Nossos usuários</a>
+        <a href="/charte-membres" class="footer-col-link">Carta dos membros</a>
+        <a href="/charte-contributeurs" class="footer-col-link">Carta dos contribuidores</a>
+        <a href="/charte-organisateurs" class="footer-col-link">Carta dos organizadores</a>
+        <a href="/devenir-ambassadeur" class="footer-col-link">Tornar-se embaixador</a>
+        <a href="/supporters" class="footer-col-link">Apoiadores Fundadores</a>
+        <a href="/pt/soutenir" class="footer-col-link footer-soutenir">♥ Apoiar a LOTBO</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <div class="footer-col-links">
+        <a href="https://app.lotbo.app/cgu" class="footer-col-link">Termos de uso</a>
+        <a href="https://app.lotbo.app/politique-confidentialite" class="footer-col-link">Privacidade</a>
+        <a href="/moderation" class="footer-col-link">Moderação</a>
+        <a href="/cookies" class="footer-col-link">Cookies</a>
+        <a href="/mentions-legales" class="footer-col-link">Avisos legais</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Colaboração</div>
+      <div class="footer-col-links">
+        <a href="/partenariats" class="footer-col-link">Parcerias</a>
+        <a href="/partenariats" class="footer-col-link">Instituições</a>
+        <a href="/medias-presse" class="footer-col-link">Mídia &amp; Imprensa</a>
+        <a href="/contact" class="footer-col-link">Formulário de contato</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Recursos</div>
+      <div class="footer-col-links">
+        <a href="/blog" class="footer-col-link">Blog</a>
+        <a href="https://app.lotbo.app/aide" class="footer-col-link">Central de ajuda</a>
+        <a href="/guide-organisateurs" class="footer-col-link">Guia dos organizadores</a>
+        <a href="/roadmap" class="footer-col-link">Roadmap</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Télécharger</div>
+      <div class="footer-col-links footer-store-badges">
+        <a href="https://apps.apple.com/us/app/lotbo-local-events/id6779059022" target="_blank" rel="noopener noreferrer">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger sur l'App Store" width="120" height="40"/>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=app.lotbo.app.twa" target="_blank" rel="noopener noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Disponible sur Google Play" width="135" height="40"/>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a href="/" class="footer-logo">lot<span>bo</span></a>
+    <div class="footer-note">© 2026 · Nascido no Haiti, para o mundo inteiro 🇭🇹</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMobileMenu() {
+    document.getElementById('navDrawer').classList.toggle('open');
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Navigation multilingue — switcher langue contextuel
+  (function() {
+    var path = window.location.pathname;
+    var match = path.match(/^\/(en|es|pt|ht)(\/(.*))?$/);
+    var currentLang = match ? match[1] : 'fr';
+    var currentPage = match ? (match[3] || '').replace(/\.html$/, '') : path.replace(/^\//, '').replace(/\.html$/, '');
+    var validPages = ['', 'a-propos', 'faq', 'contact', 'soutenir'];
+    var targetPage = validPages.indexOf(currentPage) !== -1 ? currentPage : '';
+
+    // Switcher langue — pointer vers la même page dans la langue cible
+    document.querySelectorAll('.lang-switcher a, .nav-drawer-lang a').forEach(function(a) {
+      var href = a.getAttribute('href');
+      if (!href) return;
+      // Détecter la langue cible depuis le emoji/texte du lien
+      var text = a.textContent || '';
+      var targetLang = null;
+      if (text.indexOf('FR') !== -1) targetLang = 'fr';
+      else if (text.indexOf('EN') !== -1) targetLang = 'en';
+      else if (text.indexOf('ES') !== -1) targetLang = 'es';
+      else if (text.indexOf('PT') !== -1) targetLang = 'pt';
+      else if (text.indexOf('HT') !== -1 || text.indexOf('KW') !== -1) targetLang = 'ht';
+      if (!targetLang) return;
+      var newHref;
+      if (targetLang === 'fr') {
+        newHref = targetPage ? '/' + targetPage : '/';
+      } else {
+        newHref = '/' + targetLang + (targetPage ? '/' + targetPage : '/');
+      }
+      a.setAttribute('href', newHref);
+    });
+
+    // Liens nav — ajouter préfixe langue si hors FR
+    if (currentLang !== 'fr') {
+      var prefix = '/' + currentLang;
+      document.querySelectorAll('nav a[href]:not(.lang-item), .nav-drawer-links a[href]').forEach(function(a) {
+        var href = a.getAttribute('href');
+        if (!href || href.startsWith('http') || href.startsWith('#')) return;
+        if (href.startsWith(prefix)) return;
+        if (validPages.indexOf(href.replace(/^\//, '')) !== -1 || href === '/') {
+          a.setAttribute('href', prefix + (href === '/' ? '/' : href));
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

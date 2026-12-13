@@ -317,6 +317,16 @@
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:site" content="@Lotboapp"/>
   <meta name="twitter:image" content="https://lotbo.app/og-home.jpg"/>
+  <style>
+    /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
+    .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-soutenir svg { color: #E8620A; flex: none; }
+    .nav-soutenir:hover { background: #C8431A; border-color: #C8431A; color: #fff !important; }
+    .nav-soutenir:hover svg { color: #fff; }
+    .footer-soutenir { color: #E8620A !important; font-weight: 600; }
+    @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
+    @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
+  </style>
 </head>
 <body>
 
@@ -331,6 +341,7 @@
     <a href="https://app.lotbo.app" class="nav-link nav-link-app">Ouvrir l'app →</a>
   </div>
   <div class="nav-actions">
+    <a href="/soutenir" class="nav-soutenir" aria-label="Soutenir"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Soutenir</span></a>
     <a href="https://app.lotbo.app/login" class="btn-primary">Créer un compte →</a>
     <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
   </div>
@@ -345,6 +356,7 @@
     <a href="/" class="nav-drawer-link">🏠 Accueil</a>
     <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Ouvrir l'app</a>
     <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Créer un compte</a>
+    <a href="/soutenir" class="nav-drawer-link">♥ Soutenir LOTBO</a>
   </div>
 </div>
 <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
@@ -572,7 +584,8 @@
         <a href="/charte-contributeurs" class="footer-col-link">Charte contributeurs</a>
         <a href="/charte-organisateurs" class="footer-col-link">Charte organisateurs</a>
         <a href="/devenir-ambassadeur" class="footer-col-link">Devenir ambassadeur</a>
-        <a href="/supporters" class="footer-col-link">Supporters Fondateurs</a>
+        <a href="/supporters" class="footer-col-link">Supporteurs Fondateurs</a>
+        <a href="/soutenir" class="footer-col-link footer-soutenir">♥ Soutenir LOTBO</a>
       </div>
     </div>
     <div>

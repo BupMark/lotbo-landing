@@ -220,6 +220,16 @@
   <!-- SEO (1er déc. 2026) -->
   <link rel="canonical" href="https://lotbo.app/es"/>
   <meta property="og:url" content="https://lotbo.app/es"/>
+  <style>
+    /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
+    .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-soutenir svg { color: #E8620A; flex: none; }
+    .nav-soutenir:hover { background: #C8431A; border-color: #C8431A; color: #fff !important; }
+    .nav-soutenir:hover svg { color: #fff; }
+    .footer-soutenir { color: #E8620A !important; font-weight: 600; }
+    @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
+    @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
+  </style>
 </head>
 <body>
 
@@ -240,6 +250,7 @@
       <a href="/pt/" class="lang-item" >🇧🇷 PT</a>
       <a href="/ht/" class="lang-item" >🇭🇹 KW</a>
     </div>
+    <a href="/es/soutenir" class="nav-soutenir" aria-label="Apoyar"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Apoyar</span></a>
     <a href="https://app.lotbo.app/login" class="btn-primary">Crear cuenta →</a>
     <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
   </div>
@@ -254,6 +265,7 @@
     <a href="/es/" class="nav-drawer-link">🏠 Inicio</a>
     <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Abrir la app</a>
     <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Crear cuenta</a>
+    <a href="/es/soutenir" class="nav-drawer-link">♥ Apoyar a LOTBO</a>
     <div class="nav-drawer-divider"></div>
     <a href="/a-propos" class="nav-drawer-link">ℹ️ Acerca de</a>
     <a href="/faq" class="nav-drawer-link">❓ FAQ</a>
@@ -462,6 +474,7 @@
         <a href="/charte-organisateurs" class="footer-col-link">Carta de organizadores</a>
         <a href="/devenir-ambassadeur" class="footer-col-link">Convertirse en embajador</a>
         <a href="/supporters" class="footer-col-link">Seguidores Fundadores</a>
+        <a href="/es/soutenir" class="footer-col-link footer-soutenir">♥ Apoyar a LOTBO</a>
       </div>
     </div>
     <div>

@@ -1,7 +1,6 @@
 export default async function handler(req, res) {
   // ── Diagnostic Stripe au démarrage ────────────────────────────────────────
   console.log('STRIPE_SECRET_KEY présente ?', !!process.env.STRIPE_SECRET_KEY);
-  console.log('STRIPE_SECRET_KEY prefix:', process.env.STRIPE_SECRET_KEY?.substring(0, 7));
 
   // CORS — accepte l'origine de la requête (Vercel preview URLs incluses)
   const origin = req.headers.origin;
@@ -29,18 +28,30 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Body invalide' });
   }
 
-  const { priceId, palier } = body;
+  // ── Soutenir LOTBO : contribution volontaire à montant libre ──────────────
+  // Les paliers « Supporteur Fondateur » (avec avantages) ne sont plus vendus
+  // depuis le 13 déc. 2026 : seule la contribution volontaire est acceptée
+  // (CGU v3, art. 22 : aucun avantage, jamais « don »).
+  const { type, montant, langue } = body;
 
-  if (!priceId || typeof priceId !== 'string' || !priceId.startsWith('price_')) {
-    console.error('[create-checkout-session] priceId invalide:', priceId);
-    return res.status(400).json({ error: 'priceId invalide' });
+  if (type !== 'soutien') {
+    return res.status(400).json({ error: 'type invalide' });
   }
 
-  const ALLOWED_PALIERS = ['graine', 'bouquet', 'lotbo_fam', 'batisseur', 'platine'];
-  if (!ALLOWED_PALIERS.includes(palier)) {
-    console.error('[create-checkout-session] palier invalide:', palier);
-    return res.status(400).json({ error: 'palier invalide' });
+  const montantDollars = Number(montant);
+  if (!Number.isInteger(montantDollars) || montantDollars < 3 || montantDollars > 500) {
+    return res.status(400).json({ error: 'montant invalide (3 à 500 $)' });
   }
+
+  const LANGUES = {
+    fr: { prefixe: '',    produit: 'Contribution volontaire à LOTBO' },
+    en: { prefixe: '/en', produit: 'Voluntary contribution to LOTBO' },
+    es: { prefixe: '/es', produit: 'Contribución voluntaria a LOTBO' },
+    pt: { prefixe: '/pt', produit: 'Contribuição voluntária à LOTBO' },
+    ht: { prefixe: '/ht', produit: 'Kontribisyon volontè pou LOTBO' },
+  };
+  const lang = LANGUES[langue] ? langue : 'fr';
+  const { prefixe, produit } = LANGUES[lang];
 
   // Clé secrète Stripe — lire process.env.STRIPE_SECRET_KEY en priorité
   const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -69,17 +80,23 @@ export default async function handler(req, res) {
     : 'https://lotbo.app';
 
   const params = new URLSearchParams({
-    'payment_method_types[]':     'card',
-    'line_items[0][price]':       priceId,
-    'line_items[0][quantity]':    '1',
-    'mode':                       'payment',
-    'success_url':                `${baseUrl}/supporters?success=true`,
-    'cancel_url':                 `${baseUrl}/supporter-fondateur`,
-    'billing_address_collection': 'auto',
-    'metadata[palier]':           palier,
+    'payment_method_types[]':                         'card',
+    'mode':                                           'payment',
+    'line_items[0][quantity]':                        '1',
+    'line_items[0][price_data][currency]':            'usd',
+    'line_items[0][price_data][unit_amount]':         String(montantDollars * 100),
+    'line_items[0][price_data][product_data][name]':  produit,
+    'line_items[0][price_data][product_data][description]': 'Bup Mark Ltd · lotbo.app',
+    'payment_intent_data[description]':               produit + ' (Bup Mark Ltd)',
+    'success_url':                                    `${baseUrl}${prefixe}/soutenir?merci=1`,
+    'cancel_url':                                     `${baseUrl}${prefixe}/soutenir`,
+    'billing_address_collection':                     'auto',
+    'locale':                                         lang === 'ht' ? 'fr' : lang,
+    'metadata[type]':                                 'soutien',
+    'metadata[langue]':                               lang,
   });
 
-  console.log('[create-checkout-session] Création session Stripe — palier:', palier, '| priceId:', priceId);
+  console.log('[create-checkout-session] Soutien —', montantDollars, '$ | langue:', lang);
 
   try {
     const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
