@@ -235,6 +235,20 @@
       .sou-ouva { padding: 44px 18px 48px; }
       .sou-ouva h2 { font-size: 28px; }
     }
+    /* Grand écran : contribution et « Où va ton soutien » côte à côte */
+    @media (min-width: 1024px) {
+      .sou-hero { padding: 48px 48px 64px; }
+      .sou-photo img { height: 460px; }
+      .sou-duo { max-width: 1196px; margin: 0 auto 8px; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+      .sou-contrib { padding: 0; position: sticky; top: 96px; }
+      .sou-carte { max-width: none; margin: 0; }
+      .sou-ouva { border-radius: 28px; padding: 40px 40px 44px; }
+      .sou-ouva-in { max-width: none; }
+      .sou-ouva h2 { font-size: 34px; }
+      .sou-ordre { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .sou-ordre li { flex-direction: column; gap: 12px; padding: 20px; }
+      .sou-fin { padding: 56px 20px 72px; }
+    }
 
   </style>
 </head>
@@ -310,6 +324,7 @@
     </div>
   </section>
 
+  <div class="sou-duo">
   <!-- CONTRIBUTION (clair) -->
   <section class="sou-contrib" id="contribution">
     <div class="sou-carte">
@@ -337,6 +352,7 @@
       <ol class="sou-ordre"><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></svg></span><div><b><span class="sou-num">1.</span> The database</b><span>Renewing Supabase, which keeps events, accounts and photos.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.2 10.5V9a1.8 1.8 0 013.6 0v1.5"/></svg></span><div><b><span class="sou-num">2.</span> A GDPR representative in the European Union</b><span>About €290 a year, so your data is protected under European rules.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M12 4.5l-.01 0"/><path d="M5 7l-2.5 6a2.5 2.5 0 005 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 005 0z"/></svg></span><div><b><span class="sou-num">3.</span> A DSA representative in the European Union</b><span>About €345 a year, required by the EU Digital Services Act.</span></div></li><li><span class="sou-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><div><b><span class="sou-num">4.</span> Then</b><span>Hosting, maps and LOTBO's other technical costs.</span></div></li></ol>
     </div>
   </section>
+  </div>
 
   <section class="sou-fin"><p><b>Thank you.</b> LOTBO was born in Petit-Goâve with almost nothing. Every contribution helps it stay free, for everyone.</p></section>
 </main>
