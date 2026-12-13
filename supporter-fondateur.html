@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Soutenir LOTBO — Deviens Fondateur</title>
-  <meta name="description" content="7 Supporters Fondateurs ont cru dès le premier jour. Rejoins l\'aventure et fais partie de l\'histoire de LOTBO."/>
+  <meta name="description" content="7 Supporteurs Fondateurs ont cru en LOTBO dès le premier jour. Merci à eux."/>
   <meta property="og:title" content="Soutenir LOTBO — Deviens Fondateur"/>
-  <meta property="og:description" content="LOTBO est né en Haïti le 5 mai 2026. Ton nom sera dans l'histoire de LOTBO."/>
+  <meta property="og:description" content="Merci aux 7 Supporteurs Fondateurs qui ont cru en LOTBO dès le premier jour."/>
   <meta property="og:image" content="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&q=80"/>
   <meta property="og:type" content="website"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -435,6 +435,18 @@
   <meta property="og:site_name" content="LOTBO"/>
   <meta name="twitter:site" content="@Lotboapp"/>
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&q=80"/>
+  <style>
+    /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
+    .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-soutenir svg { color: #E8620A; flex: none; }
+    .nav-soutenir:hover { background: #C8431A; border-color: #C8431A; color: #fff !important; }
+    .nav-soutenir:hover svg { color: #fff; }
+    .footer-soutenir { color: #E8620A !important; font-weight: 600; }
+    nav .nav-soutenir { color: #C8431A !important; }
+    nav .nav-soutenir:hover { color: #fff !important; }
+    @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
+    @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
+  </style>
 </head>
 <body>
 
@@ -444,6 +456,7 @@
     <div class="nav-right">
       <a href="/supporters" class="nav-link">Voir les fondateurs</a>
     </div>
+    <a href="/soutenir" class="nav-soutenir" aria-label="Soutenir"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Soutenir</span></a>
   </nav>
 
   <!-- HERO -->
@@ -453,217 +466,22 @@
     </div>
     <h1>La campagne est terminée.<br/><em>Merci.</em></h1>
     <p class="hero-sub">
-      7 Supporters Fondateurs ont cru dès le premier jour.
-      Tu peux toujours rejoindre l'aventure et faire partie de l'histoire de LOTBO.
+      7 Supporteurs Fondateurs ont cru en LOTBO dès le premier jour.
+      Leur nom reste gravé dans son histoire.
     </p>
-    <a href="https://lotbo.app/supporters" class="cta-secondary" style="display:inline-block;margin-top:16px;padding:10px 24px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.5px;">
-      Voir les Supporters Fondateurs →
-    </a>
-  </section>
-
-  <!-- TIERS -->
-  <section class="section" id="paliers">
-    <div class="section-header">
-      <h2 class="section-title">Choisis ton niveau de soutien</h2>
-      <p class="section-sub">Paiement unique · Avantages permanents · Ton nom dans l'histoire</p>
-    </div>
-
-    <div class="tiers-container">
-      <div class="tiers-grid">
-
-        <!-- GRAINE -->
-        <div class="tier-card" id="card-graine">
-          <img src="images/paliers/graine.jpg" alt="Graine" style="width:120px;height:120px;object-fit:contain;border-radius:50%;background:#f5ede0;display:block;margin:0 auto 1rem auto;">
-          <div class="tier-header">
-            <span class="tier-emoji">🌱</span>
-            <div>
-              <div class="tier-name">Graine</div>
-              <div class="tier-price">7 $</div>
-            </div>
-          </div>
-          <div class="tier-divider"></div>
-          <ul class="tier-perks">
-            <li><span class="ck">✓</span> Badge numérique sur ton profil LOTBO</li>
-            <li><span class="ck">✓</span> Mention dans la liste des supporters</li>
-            <li><span class="ck">✓</span> Email de remerciement personnalisé</li>
-          </ul>
-          <button class="btn-tier" id="btn-graine" onclick="startCheckout('graine')">
-            Soutenir — 7 $
-          </button>
-        </div>
-
-        <!-- BOUQUET -->
-        <div class="tier-card" id="card-bouquet">
-          <img src="images/paliers/bouquet.jpg" alt="Bouquet" style="width:120px;height:120px;object-fit:contain;border-radius:50%;background:#f5ede0;display:block;margin:0 auto 1rem auto;">
-          <div class="tier-header">
-            <span class="tier-emoji">🥉</span>
-            <div>
-              <div class="tier-name">Bouquet</div>
-              <div class="tier-price">15 $</div>
-            </div>
-          </div>
-          <div class="tier-divider"></div>
-          <ul class="tier-perks">
-            <li><span class="ck">✓</span> Tout Graine inclut</li>
-            <li><span class="ck">✓</span> Accès anticipé aux nouvelles fonctionnalités</li>
-            <li><span class="ck">✓</span> Newsletter exclusive « Dans les coulisses »</li>
-          </ul>
-          <button class="btn-tier" id="btn-bouquet" onclick="startCheckout('bouquet')">
-            Soutenir — 15 $
-          </button>
-        </div>
-
-        <!-- LOTBO FAM -->
-        <div class="tier-card" id="card-lotbo_fam">
-          <img src="images/paliers/lotbo-fam.jpg" alt="Lotbo Fam" style="width:120px;height:120px;object-fit:contain;border-radius:50%;background:#f5ede0;display:block;margin:0 auto 1rem auto;">
-          <div class="tier-header">
-            <span class="tier-emoji">🥈</span>
-            <div>
-              <div class="tier-name">Lotbo Fam</div>
-              <div class="tier-price">35 $</div>
-            </div>
-          </div>
-          <div class="tier-divider"></div>
-          <ul class="tier-perks">
-            <li><span class="ck">✓</span> Tout Bouquet inclut</li>
-            <li><span class="ck">✓</span> Compte Organisateur premium — 1 an offert</li>
-            <li><span class="ck">✓</span> Vote sur les prochaines fonctionnalités</li>
-            <li><span class="ck">✓</span> Crédit boost événement (dès disponibilité)</li>
-          </ul>
-          <button class="btn-tier" id="btn-lotbo_fam" onclick="startCheckout('lotbo_fam')">
-            Soutenir — 35 $
-          </button>
-        </div>
-
-        <!-- BÂTISSEUR -->
-        <div class="tier-card" id="card-batisseur">
-          <img src="images/paliers/batisseur.jpg" alt="Bâtisseur" style="width:120px;height:120px;object-fit:contain;border-radius:50%;background:#f5ede0;display:block;margin:0 auto 1rem auto;">
-          <div class="tier-header">
-            <span class="tier-emoji">🥇</span>
-            <div>
-              <div class="tier-name">Bâtisseur</div>
-              <div class="tier-price">75 $</div>
-            </div>
-          </div>
-          <div class="tier-divider"></div>
-          <ul class="tier-perks">
-            <li><span class="ck">✓</span> Tout Lotbo Fam inclut</li>
-            <li><span class="ck">✓</span> Compte Organisateur premium — <strong>À VIE</strong></li>
-            <li><span class="ck">✓</span> Invitation aux événements LOTBO exclusifs</li>
-            <li><span class="ck">✓</span> Mention dans les communications officielles</li>
-            <li><span class="ck">✓</span> Appel 15 min avec le fondateur 🎙️</li>
-          </ul>
-          <button class="btn-tier" id="btn-batisseur" onclick="startCheckout('batisseur')">
-            Soutenir — 75 $
-          </button>
-        </div>
-
-        <!-- PLATINE -->
-        <div class="tier-card featured" id="card-platine">
-          <div class="tier-badge-featured">💎 Fondateur Platine</div>
-          <img src="images/paliers/platine.jpg" alt="Platine" style="width:120px;height:120px;object-fit:contain;border-radius:50%;background:#f5ede0;display:block;margin:0 auto 1rem auto;">
-          <div class="tier-header">
-            <span class="tier-emoji">💎</span>
-            <div>
-              <div class="tier-name">Platine</div>
-              <div class="tier-price">150 $</div>
-            </div>
-          </div>
-          <div class="tier-divider"></div>
-          <ul class="tier-perks">
-            <li><span class="ck">✓</span> Tout Bâtisseur inclut</li>
-            <li><span class="ck">✓</span> Statut Platine visible en <strong>permanence</strong></li>
-            <li><span class="ck">✓</span> Accès à la roadmap privée LOTBO</li>
-            <li><span class="ck">✓</span> Input direct sur les décisions produit</li>
-            <li><span class="ck">✓</span> Invité officiel aux événements physiques LOTBO</li>
-            <li><span class="ck">✓</span> Co-crédité dans les communications de lancement</li>
-          </ul>
-          <button class="btn-tier" id="btn-platine" onclick="startCheckout('platine')">
-            Devenir Fondateur Platine — 150 $
-          </button>
-        </div>
-
-      </div>
+    <p class="hero-sub" style="margin-top:12px;">
+      LOTBO est gratuit. Si tu veux aider à payer ses frais techniques, tu peux toujours le soutenir.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+      <a href="/soutenir" style="display:inline-block;padding:12px 26px;background:#C8431A;border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;">
+        ♥ Soutenir LOTBO
+      </a>
+      <a href="/supporters" style="display:inline-block;padding:12px 24px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;color:rgba(255,255,255,0.85);text-decoration:none;font-size:14px;font-weight:600;">
+        Voir les Supporteurs Fondateurs →
+      </a>
     </div>
   </section>
 
-  <!-- TRUST BAR -->
-  <div class="trust-bar">
-    <div class="trust-item">
-      <span class="trust-icon">🔒</span>
-      Paiement sécurisé via Stripe
-    </div>
-    <div class="trust-item">
-      <span class="trust-icon">✓</span>
-      Avantages permanents garantis
-    </div>
-    <div class="trust-item">
-      <span class="trust-icon">⚡</span>
-      Paiement unique · Pas d'abonnement
-    </div>
-    <div class="trust-item">
-      <span class="trust-icon">🇭🇹</span>
-      Projet né en Haïti
-    </div>
-  </div>
-
-  <!-- FAQ -->
-  <section class="section" id="faq" style="background: var(--white);">
-    <div class="section-header">
-      <h2 class="section-title">Questions fréquentes</h2>
-      <p class="section-sub">Tout ce que tu veux savoir avant de soutenir LOTBO</p>
-    </div>
-    <div class="faq-list">
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Est-ce que mon statut de fondateur est permanent ?</span>
-          <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">
-          Oui, absolument. Ton statut de fondateur et tous les avantages associés à ton palier sont permanents —
-          ils ne disparaîtront jamais. Ton nom restera visible dans la liste <a href="/supporters">lotbo.app/supporters</a>
-          pour toujours, rappelant que tu as cru en LOTBO dès le premier jour.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Comment mon nom apparaîtra dans la liste des supporters ?</span>
-          <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">
-          Ton nom tel qu'entré lors du paiement Stripe apparaîtra dans <a href="/supporters">lotbo.app/supporters</a>.
-          Tu pourras le personnaliser depuis ton profil LOTBO : nom complet, initiales, pseudonyme ou anonyme — c'est ton choix.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Mon paiement est-il sécurisé ?</span>
-          <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">
-          Oui. Tous les paiements sont traités par Stripe, leader mondial du paiement en ligne (certifié PCI DSS niveau 1).
-          LOTBO ne stocke jamais tes informations bancaires. La transaction est chiffrée de bout en bout.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Quand vais-je recevoir mes avantages ?</span>
-          <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">
-          Dès la confirmation de ton paiement, tu recevras un email de bienvenue détaillant tes avantages.
-          Les badges numériques et comptes premium seront activés au lancement officiel de LOTBO.
-          Pour les paliers Bâtisseur et Platine, un lien TidyCal pour réserver ton appel avec le fondateur
-          est inclus directement dans l'email de bienvenue.
-        </div>
-      </div>
-
-    </div>
-  </section>
 
   <!-- FOOTER -->
   <footer>
@@ -671,6 +489,7 @@
     <div class="footer-tagline">Kisa k'ap pase lotbo?</div>
     <div class="footer-links">
       <a href="/supporters">Fondateurs</a>
+      <a href="/soutenir">Soutenir LOTBO</a>
       <a href="/a-propos">À propos</a>
       <a href="/contact">Contact</a>
       <a href="/legal/cgu">CGU</a>
@@ -680,104 +499,6 @@
     <div class="footer-copy">© 2026 LOTBO · Bup Mark Ltd · Manchester, UK 🇬🇧 · Haïti 🇭🇹</div>
   </footer>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // ── CONFIG ─────────────────────────────────────────────────────────────
-    // STRIPE_PUBLISHABLE_KEY (public — utilisé pour debug et Stripe.js si besoin)
-    const STRIPE_PK = 'pk_live_51Rf9DJQe7LMIgCnJ9cW0sok0gUAoC7bZLpPqJUG34zYFoLVscWc0VALcvBZpMOD6cvymMCISvPdD3yRwM8o8lkgp002dyRsHjc';
-    console.log('[LOTBO] Stripe PK chargé :', STRIPE_PK.slice(0, 22) + '...');
-
-    const TIERS = {
-      graine:    { priceId: 'price_1TbL4SQe7LMIgCnJR9nSs6WA', label: 'Graine',    amount: '7 $'   },
-      bouquet:   { priceId: 'price_1TbL96Qe7LMIgCnJV4gecu5z', label: 'Bouquet',   amount: '15 $'  },
-      lotbo_fam: { priceId: 'price_1TbLDjQe7LMIgCnJmurEET1W', label: 'Lotbo Fam', amount: '35 $'  },
-      batisseur: { priceId: 'price_1TbLHDQe7LMIgCnJczD51n85', label: 'Bâtisseur', amount: '75 $'  },
-      platine:   { priceId: 'price_1TbLK3Qe7LMIgCnJirzvmpTO', label: 'Platine',   amount: '150 $' }
-    };
-
-    // ── COUNTDOWN ──────────────────────────────────────────────────────────
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function updateCountdown() {
-      const diff = new Date('2026-05-31T23:59:59') - new Date();
-      if (diff <= 0) {
-        ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
-          document.getElementById(id).textContent = '00';
-        });
-        return;
-      }
-      document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 86400000));
-      document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
-      document.getElementById('cd-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // ── CHECKOUT ───────────────────────────────────────────────────────────
-    async function startCheckout(tierId) {
-      const tier = TIERS[tierId];
-      if (!tier) { console.error('[Checkout] tierId inconnu:', tierId); return; }
-
-      console.log('[Checkout] Démarrage — tierId:', tierId, '| priceId:', tier.priceId);
-
-      const btn = document.getElementById('btn-' + tierId);
-      btn.disabled = true;
-      btn.innerHTML = '<span class="btn-spinner"></span> Chargement…';
-
-      try {
-        const payload = { priceId: tier.priceId, palier: tierId };
-        console.log('[Checkout] → POST /api/create-checkout-session', JSON.stringify(payload));
-
-        const res = await fetch('/api/create-checkout-session', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify(payload)
-        });
-
-        const data = await res.json().catch(() => ({}));
-        console.log('[Checkout] ← Réponse HTTP', res.status, JSON.stringify(data));
-
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-        if (!data.url) {
-          throw new Error('URL de checkout manquante dans la réponse');
-        }
-
-        console.log('[Checkout] Redirection vers Stripe Checkout…');
-        window.location.href = data.url;
-
-      } catch (e) {
-        console.error('[Checkout] ERREUR:', e.message);
-        btn.disabled = false;
-        btn.textContent = 'Soutenir — ' + tier.amount;
-        showToast('Erreur : ' + e.message, true);
-      }
-    }
-
-    // ── FAQ ────────────────────────────────────────────────────────────────
-    function toggleFaq(btn) {
-      const isOpen = btn.getAttribute('aria-expanded') === 'true';
-      document.querySelectorAll('.faq-q').forEach(b => {
-        b.setAttribute('aria-expanded', 'false');
-        b.nextElementSibling.classList.remove('open');
-      });
-      if (!isOpen) {
-        btn.setAttribute('aria-expanded', 'true');
-        btn.nextElementSibling.classList.add('open');
-      }
-    }
-
-    // ── TOAST ──────────────────────────────────────────────────────────────
-    function showToast(msg, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast' + (isError ? ' error' : '') + ' show';
-      setTimeout(() => t.classList.remove('show'), 5000);
-    }
-  </script>
 
 </body>
 </html>

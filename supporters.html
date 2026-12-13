@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Fondateurs LOTBO — Ils ont cru dès le premier jour</title>
-  <meta name="description" content="Ils ont cru en LOTBO dès le premier jour. Découvrez les 7 Supporters Fondateurs."/>
+  <meta name="description" content="Ils ont cru en LOTBO dès le premier jour. Découvrez les 7 Supporteurs Fondateurs."/>
   <meta property="og:title" content="Fondateurs LOTBO"/>
-  <meta property="og:description" content="Ils ont cru en LOTBO dès le premier jour. Découvrez les 7 Supporters Fondateurs."/>
+  <meta property="og:description" content="Ils ont cru en LOTBO dès le premier jour. Découvrez les 7 Supporteurs Fondateurs."/>
   <meta property="og:type" content="website"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
@@ -363,13 +363,26 @@
   <meta name="twitter:image" content="https://lotbo.app/og-home.jpg"/>
   <!-- SEO (1er déc. 2026) -->
   <link rel="canonical" href="https://lotbo.app/supporters"/>
+  <style>
+    /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
+    .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-soutenir svg { color: #E8620A; flex: none; }
+    .nav-soutenir:hover { background: #C8431A; border-color: #C8431A; color: #fff !important; }
+    .nav-soutenir:hover svg { color: #fff; }
+    .footer-soutenir { color: #E8620A !important; font-weight: 600; }
+    nav .nav-soutenir { color: #C8431A !important; }
+    nav .nav-soutenir:hover { color: #fff !important; }
+    @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
+    @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
+  </style>
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
     <a href="/" class="nav-logo">LOTBO</a>
-    <a href="/supporter-fondateur" class="nav-cta">Rejoindre</a>
+    <a href="/soutenir" class="nav-cta">Soutenir LOTBO</a>
+    <a href="/soutenir" class="nav-soutenir" aria-label="Soutenir"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Soutenir</span></a>
   </nav>
 
   <!-- SUCCESS BANNER (affiché si ?success=true) -->
@@ -416,12 +429,12 @@
   <!-- CTA -->
   <div style="padding: 0 0 48px;">
     <div class="cta-section">
-      <div class="cta-title">Rejoins <em>l'histoire</em></div>
+      <div class="cta-title">Soutenir <em>LOTBO</em></div>
       <p class="cta-sub">
-        La campagne de soutien se termine le .
-        Ton nom restera visible pour toujours dans cette liste.
+        La campagne des fondateurs est terminée. LOTBO reste gratuit :
+        si tu le souhaites, tu peux aider à payer ses frais techniques.
       </p>
-      <a href="/supporter-fondateur" class="btn-cta">Devenir Fondateur</a>
+      <a href="/soutenir" class="btn-cta">♥ Soutenir LOTBO</a>
     </div>
   </div>
 
@@ -430,7 +443,7 @@
     <div class="footer-logo">LOTBO</div>
     <div class="footer-tagline">Kisa k'ap pase lotbo?</div>
     <div class="footer-links">
-      <a href="/supporter-fondateur">Soutenir</a>
+      <a href="/soutenir">Soutenir LOTBO</a>
       <a href="/a-propos">À propos</a>
       <a href="/contact">Contact</a>
       <a href="/legal/cgu">CGU</a>
@@ -484,8 +497,8 @@
         container.innerHTML = `
           <div class="empty-state">
             <span class="emoji">🌱</span>
-            Aucun fondateur encore — sois le premier !<br/>
-            <a href="/supporter-fondateur" style="color:var(--brand); font-weight:600; margin-top:8px; display:inline-block;">Rejoindre maintenant</a>
+            Aucun fondateur à afficher pour le moment.<br/>
+            <a href="/soutenir" style="color:var(--brand); font-weight:600; margin-top:8px; display:inline-block;">Soutenir LOTBO</a>
           </div>`;
         return;
       }
