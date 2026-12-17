@@ -1,0 +1,10 @@
+api
+emails
+scripts
+node_modules
+.gitignore
+CLAUDE.md
+package.json
+package-lock.json
+resend-emails.mjs
+vercel.json
