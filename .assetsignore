@@ -8,3 +8,4 @@ package.json
 package-lock.json
 resend-emails.mjs
 vercel.json
+worker.js
