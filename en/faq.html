@@ -37,7 +37,7 @@
     .nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:24px;color:var(--creme);flex-shrink:0;}
     .nav-logo span{color:var(--brique);}
     .nav-links{display:flex;gap:28px;flex:1;justify-content:center;}
-    .nav-link{font-size:13px;color:rgba(247,242,232,.45);transition:color .2s;}
+    .nav-link{font-size:13px;color:rgba(247,242,232,.62);transition:color .2s;}
     .nav-link:hover{color:var(--creme);}
     .nav-link-app{color:var(--brique)!important;border:1px solid rgba(200,67,26,.3);border-radius:6px;padding:4px 12px;}
     .nav-link-app:hover{background:rgba(200,67,26,.08);color:var(--brique2)!important;border-color:var(--brique);}
@@ -49,7 +49,7 @@
     .nav-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:200;background:#0F0A07;border-right:1px solid var(--border);transform:translateX(-100%);transition:transform .3s ease;display:flex;flex-direction:column;}
     .nav-drawer.open{transform:translateX(0);}
     .nav-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);}
-    .nav-drawer-close{background:none;border:none;color:rgba(247,242,232,.4);font-size:20px;cursor:pointer;}
+    .nav-drawer-close{background:none;border:none;color:rgba(247,242,232,.6);font-size:20px;cursor:pointer;}
     .nav-drawer-links{display:flex;flex-direction:column;padding:16px 0;}
     .nav-drawer-link{font-size:15px;color:rgba(247,242,232,.7);text-decoration:none;padding:13px 20px;transition:background .15s;display:block;}
     .nav-drawer-link:hover{background:var(--glass);color:var(--creme);}
@@ -58,7 +58,7 @@
     .nav-overlay.open{display:block;}
     
     .lang-switcher{display:flex;align-items:center;gap:6px;background:rgba(247,242,232,0.04);border:1px solid rgba(247,242,232,0.08);border-radius:20px;padding:4px 10px;}
-    .lang-item{font-size:11px;color:rgba(247,242,232,.5);transition:color .2s;white-space:nowrap;padding:2px 4px;border-radius:4px;}
+    .lang-item{font-size:11px;color:rgba(247,242,232,.66);transition:color .2s;white-space:nowrap;padding:2px 4px;border-radius:4px;}
     .lang-item:hover{color:#F7F2E8;}
     .nav-drawer-lang{padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(247,242,232,0.08);margin-top:8px;}
     @media(max-width:768px){.lang-switcher{display:none;}}
@@ -71,7 +71,7 @@
     .hero-faq-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
     .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:20px;border:1px solid rgba(200,67,26,.35);background:rgba(200,67,26,.08);color:var(--brique2);margin-bottom:24px;}
     .hero-faq h1{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(32px,5vw,56px);color:var(--creme);line-height:1.1;margin-bottom:16px;}
-    .hero-faq-sub{font-size:16px;color:rgba(247,242,232,.5);max-width:480px;margin:0 auto 40px;line-height:1.7;}
+    .hero-faq-sub{font-size:16px;color:rgba(247,242,232,.66);max-width:480px;margin:0 auto 40px;line-height:1.7;}
     @media(max-width:768px){.hero-faq{padding:64px 20px 48px;}}
     .faq-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
     .faq-nav-btn{font-size:13px;font-weight:500;padding:9px 20px;border:1px solid var(--border);border-radius:24px;background:var(--glass);color:rgba(247,242,232,.6);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
@@ -142,6 +142,7 @@
 <style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 <style id="ic-nav-css">.nav-link{display:inline-flex;align-items:center;gap:6px}.nav-link .ic{width:14px;height:14px;opacity:.85}</style>
 <style>.nav-btn-primary{padding:8px 18px;background:#C8431A;border-radius:8px;font-size:13px;font-weight:500;color:#F7F2E8;transition:all .2s;white-space:nowrap;} .nav-btn-primary:hover{background:#FF5A1F;} @media (max-width:768px){.nav-btn-primary{display:none;}}</style>
+<style id="grand-ecran">@media (min-width:1680px){body{zoom:1.12}}@media (min-width:2200px){body{zoom:1.25}}</style>
 </head>
 <body>
 <svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
