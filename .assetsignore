@@ -9,3 +9,9 @@ package-lock.json
 resend-emails.mjs
 vercel.json
 worker.js
+wrangler.jsonc
+.wrangler
+.github
+.git
+*.md
+.dev.vars
