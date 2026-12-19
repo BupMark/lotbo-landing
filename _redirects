@@ -1,3 +1,12 @@
 # Redirections (reprises de vercel.json)
 /legal/confidentialite https://app.lotbo.app/politique-confidentialite 301
 /legal/confidentialite.html https://app.lotbo.app/politique-confidentialite 301
+# Anciennes pages légales en double (19 déc. 2026) : une seule version de chaque texte
+/legal/cgu https://app.lotbo.app/cgu 301
+/legal/cgu.html https://app.lotbo.app/cgu 301
+/legal/cookies /cookies 301
+/legal/cookies.html /cookies 301
+/legal/mentions-legales /mentions-legales 301
+/legal/mentions-legales.html /mentions-legales 301
+/legal/moderation /moderation 301
+/legal/moderation.html /moderation 301
