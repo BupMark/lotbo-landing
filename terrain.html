@@ -105,8 +105,10 @@
 </style>
   <!-- SEO (1er déc. 2026) -->
   <meta name="robots" content="noindex"/>
+<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 </head>
 <body>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol><symbol id="i-meh" viewBox="0 0 24 24"><path d="M15 10V9"/><path d="M8 16h8"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol></defs></svg>
 
 <div class="top-bar">
   <div class="logo">lot<span>bo</span></div>
@@ -206,12 +208,12 @@
     <div class="profil-label">Type de répondant <span style="color:var(--red)">*</span></div>
     <div class="profil-btns">
       <div class="profil-btn" id="btn-gp" onclick="selectProfil('gp')">
-        <div class="profil-icon">👥</div>
+        <div class="profil-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
         <div class="profil-name">Grand public</div>
         <div class="profil-desc">Passant, résident, visiteur</div>
       </div>
       <div class="profil-btn" id="btn-org" onclick="selectProfil('org')">
-        <div class="profil-icon">🏪</div>
+        <div class="profil-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></div>
         <div class="profil-name">Organisateur</div>
         <div class="profil-desc">Bar, hôtel, asso, salle, event manager</div>
       </div>
@@ -295,10 +297,10 @@
     <div class="q-block">
       <div class="q-text">A7 — Langue préférée pour l'app ? <span class="required">*</span></div>
       <div class="opts">
-        <label class="opt"><input type="checkbox" name="a7" value="kreyol"><span class="opt-box"></span><span class="opt-label">🇭🇹 Kreyòl ayisyen</span></label>
-        <label class="opt"><input type="checkbox" name="a7" value="francais"><span class="opt-box"></span><span class="opt-label">🇫🇷 Français</span></label>
-        <label class="opt"><input type="checkbox" name="a7" value="anglais"><span class="opt-box"></span><span class="opt-label">🇺🇸 Anglais</span></label>
-        <label class="opt"><input type="checkbox" name="a7" value="espagnol"><span class="opt-box"></span><span class="opt-label">🇪🇸 Espagnol</span></label>
+        <label class="opt"><input type="checkbox" name="a7" value="kreyol"><span class="opt-box"></span><span class="opt-label">Kreyòl ayisyen</span></label>
+        <label class="opt"><input type="checkbox" name="a7" value="francais"><span class="opt-box"></span><span class="opt-label">Français</span></label>
+        <label class="opt"><input type="checkbox" name="a7" value="anglais"><span class="opt-box"></span><span class="opt-label">Anglais</span></label>
+        <label class="opt"><input type="checkbox" name="a7" value="espagnol"><span class="opt-box"></span><span class="opt-label">Espagnol</span></label>
       </div>
     </div>
   </div>
@@ -370,7 +372,7 @@
     </div>
 
     <div class="q-block" style="border-color:rgba(245,166,35,0.3); background:rgba(245,166,35,0.05);">
-      <div class="q-text" style="color:var(--yellow);">B6 — Prêt à ajouter un événement maintenant ? 🎯</div>
+      <div class="q-text" style="color:var(--yellow);">B6 — Prêt à ajouter un événement maintenant ? <svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div>
       <div class="q-kreyol">"Ou ta renmen nou ajoute premye evènman ou gratis kounye a ?"</div>
       <div class="opts">
         <label class="opt"><input type="radio" name="b6" value="oui" onchange="toggleEventDetails(true)"><span class="opt-box"></span><span class="opt-label" style="color:var(--yellow); font-weight:500;">Oui — ajouter maintenant</span></label>
@@ -402,9 +404,9 @@
     <div class="obs-block">
       <div class="obs-title">NIVEAU D'ENTHOUSIASME GÉNÉRAL</div>
       <div class="opts" style="flex-direction:row; gap:6px;">
-        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="faible"><span class="opt-box"></span><span class="opt-label">😐 Faible</span></label>
-        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="moyen"><span class="opt-box"></span><span class="opt-label">🙂 Moyen</span></label>
-        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="fort"><span class="opt-box"></span><span class="opt-label">🔥 Fort</span></label>
+        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="faible"><span class="opt-box"></span><span class="opt-label"><svg class="ic" aria-hidden="true"><use href="#i-meh"/></svg> Faible</span></label>
+        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="moyen"><span class="opt-box"></span><span class="opt-label"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg> Moyen</span></label>
+        <label class="opt" style="flex:1; justify-content:center;"><input type="radio" name="enthousiasme" value="fort"><span class="opt-box"></span><span class="opt-label"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg> Fort</span></label>
       </div>
     </div>
 
@@ -415,8 +417,8 @@
 
     <div class="contact-block">
       <div class="obs-title">CONTACT COLLECTÉ → Brevo Terrain</div>
-      <input type="tel" class="field-input" id="terrain-whatsapp" placeholder="📱 WhatsApp" style="margin-bottom:8px;">
-      <input type="email" class="field-input" id="terrain-email" placeholder="✉️ Email">
+      <input type="tel" class="field-input" id="terrain-whatsapp" placeholder="WhatsApp" style="margin-bottom:8px;">
+      <input type="email" class="field-input" id="terrain-email" placeholder="Email">
       <div class="contact-note">→ Ce contact sera ajouté automatiquement à la liste Brevo Terrain</div>
     </div>
 
@@ -431,7 +433,7 @@
 <!-- CONFIRMATION -->
 <div class="confirm-screen" id="confirm-screen">
   <div class="wrap">
-    <div class="confirm-icon">✅</div>
+    <div class="confirm-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg></div>
     <div class="confirm-title">Fiche enregistrée</div>
     <div class="confirm-sub" id="confirm-sub">Les données sont sauvegardées. Brevo a été mis à jour si un contact a été collecté.</div>
     <div class="confirm-stat">

@@ -139,8 +139,10 @@
     @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
     @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
   </style>
+<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 </head>
 <body>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
 <nav>
     <a href="/" class="nav-logo">lot<span>bo</span></a>
     <div class="nav-links">
@@ -152,38 +154,38 @@
     </div>
     <div class="nav-actions">
       <div class="lang-switcher">
-        <a href="/faq" class="lang-item">🇫🇷 FR</a>
-      <a href="/en/faq.html" class="lang-item">🇬🇧 EN</a>
-      <a href="/es/faq.html" class="lang-item">🇪🇸 ES</a>
-      <a href="/pt/faq.html" class="lang-item">🇧🇷 PT</a>
-      <a href="/ht/faq.html" class="lang-item" style="color:#C8431A;font-weight:600;">🇭🇹 HT</a>
+        <a href="/faq" class="lang-item">FR</a>
+      <a href="/en/faq.html" class="lang-item">EN</a>
+      <a href="/es/faq.html" class="lang-item">ES</a>
+      <a href="/pt/faq.html" class="lang-item">PT</a>
+      <a href="/ht/faq.html" class="lang-item" style="color:#C8431A;font-weight:600;">HT</a>
       </div>
       <a href="https://app.lotbo.app/login" class="nav-btn-primary">Kreye kont →</a>
       <a href="/ht/soutenir" class="nav-soutenir" aria-label="Sipòte"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Sipòte</span></a>
-    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </nav>
   <div class="nav-drawer" id="navDrawer">
     <div class="nav-drawer-header">
       <a href="/" class="nav-logo">lot<span>bo</span></a>
-      <button onclick="toggleMobileMenu()" class="nav-drawer-close">✕</button>
+      <button onclick="toggleMobileMenu()" class="nav-drawer-close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="nav-drawer-links">
-      <a href="/" class="nav-drawer-link">🏠 Akèy</a>
-      <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Ouvri app la</a>
-      <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Kreye kont</a>
-    <a href="/ht/soutenir" class="nav-drawer-link">♥ Sipòte LOTBO</a>
+      <a href="/" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Akèy</a>
+      <a href="https://app.lotbo.app" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Ouvri app la</a>
+      <a href="https://app.lotbo.app/login" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Kreye kont</a>
+    <a href="/ht/soutenir" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Sipòte LOTBO</a>
       <div class="nav-drawer-divider"></div>
-      <a href="/a-propos" class="nav-drawer-link">ℹ️ Konsènan</a>
-      <a href="/faq" class="nav-drawer-link">❓ FAQ</a>
-      <a href="/contact" class="nav-drawer-link">✉️ Kontak</a>
+      <a href="/a-propos" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Konsènan</a>
+      <a href="/faq" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> FAQ</a>
+      <a href="/contact" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Kontak</a>
     </div>
     <div class="nav-drawer-lang">
-      <a href="/faq" class="lang-item">🇫🇷 FR</a>
-      <a href="/en/faq.html" class="lang-item">🇬🇧 EN</a>
-      <a href="/es/faq.html" class="lang-item">🇪🇸 ES</a>
-      <a href="/pt/faq.html" class="lang-item">🇧🇷 PT</a>
-      <a href="/ht/faq.html" class="lang-item" style="color:#C8431A;font-weight:600;">🇭🇹 HT</a>
+      <a href="/faq" class="lang-item">FR</a>
+      <a href="/en/faq.html" class="lang-item">EN</a>
+      <a href="/es/faq.html" class="lang-item">ES</a>
+      <a href="/pt/faq.html" class="lang-item">PT</a>
+      <a href="/ht/faq.html" class="lang-item" style="color:#C8431A;font-weight:600;">HT</a>
     </div>
   </div>
   <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
@@ -191,14 +193,14 @@
 <section class="hero-faq">
   <div class="hero-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
   <div class="hero-faq-inner">
-    <div class="hero-badge">❓ Sant Èd</div>
+    <div class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> Sant Èd</div>
     <h1>Kesyon yo poze souvan</h1>
     <p class="hero-faq-sub">Tout sa ou bezwen konnen sou Lotbo nan yon sèl kote.</p>
     <div class="faq-nav">
-      <a href="#decouverte" class="faq-nav-btn">🗺️ Kat ak dekouvèt</a>
-      <a href="#evenements" class="faq-nav-btn">📅 Evènman</a>
-      <a href="#organisateurs" class="faq-nav-btn">🏢 Òganizatè</a>
-      <a href="#general" class="faq-nav-btn">⚙️ Jeneral</a>
+      <a href="#decouverte" class="faq-nav-btn"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Kat ak dekouvèt</a>
+      <a href="#evenements" class="faq-nav-btn"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Evènman</a>
+      <a href="#organisateurs" class="faq-nav-btn"><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg> Òganizatè</a>
+      <a href="#general" class="faq-nav-btn"><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg> Jeneral</a>
     </div>
   </div>
 </section>
@@ -268,14 +270,14 @@
         Kijan m aktive notifikasyon yo?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-answer"><div class="faq-answer-inner">Ouvri meni ☰ la epi klike sou Aktive notifikasyon yo. Navigatè ou a pral mande pèmisyon — aksepte pou resevwa alèt evènman.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Ouvri meni <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg> la epi klike sou Aktive notifikasyon yo. Navigatè ou a pral mande pèmisyon — aksepte pou resevwa alèt evènman.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
         Yon evènman mal, kisa m dwe fè?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-answer"><div class="faq-answer-inner">Sou paj detay la, klike sou bouton ⚠️ Rapòte. Chwazi rezon an (dat mal, kote mal, doub, elatriye). Ekip nou an trete rapò yo nan 24 zè.</div></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Sou paj detay la, klike sou bouton <svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Rapòte. Chwazi rezon an (dat mal, kote mal, doub, elatriye). Ekip nou an trete rapò yo nan 24 zè.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
@@ -420,7 +422,7 @@
       <div class="footer-col-links">
         <a href="/ht/a-propos" class="footer-col-link">Konsènan</a>
         <a href="/ht/a-propos" class="footer-col-link">Istwa nou</a>
-        <a href="/ht/a-propos" class="footer-col-link">Fèt ann Ayiti 🇭🇹</a>
+        <a href="/ht/a-propos" class="footer-col-link">Fèt ann Ayiti</a>
         <a href="/medias-presse" class="footer-col-link">Pres</a>
         <a href="/rejoins-lotbo" class="footer-col-link">Karyè</a>
       </div>
@@ -434,7 +436,7 @@
         <a href="/charte-organisateurs" class="footer-col-link">Charte òganizatè yo</a>
         <a href="/devenir-ambassadeur" class="footer-col-link">Vin anbасadè</a>
         <a href="/supporters" class="footer-col-link">Sipòtè Fondatè yo</a>
-        <a href="/ht/soutenir" class="footer-col-link footer-soutenir">♥ Sipòte LOTBO</a>
+        <a href="/ht/soutenir" class="footer-col-link footer-soutenir"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Sipòte LOTBO</a>
       </div>
     </div>
     <div>
@@ -479,7 +481,7 @@
   </div>
   <div class="footer-bottom">
     <a href="/" class="footer-logo">lot<span>bo</span></a>
-    <div class="footer-note">© 2026 · Fèt ann Ayiti, pou tout mond lan 🇭🇹</div>
+    <div class="footer-note">© 2026 · Fèt ann Ayiti, pou tout mond lan</div>
   </div>
 </footer>
 
