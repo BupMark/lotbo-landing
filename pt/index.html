@@ -225,6 +225,15 @@
     .device-status-i i{display:block;background:#1A1410;border-radius:2px;}
     .device-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000;}
     @media (max-width:768px){.phone-wrap{display:flex!important;}.device{width:230px;}}
+    /* Fenêtre navigateur (capture réelle de app.lotbo.app) */
+    .map-card.browser{max-width:980px;border-radius:16px;background:#1A1410;backdrop-filter:none;}
+    .browser-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;background:#211913;border-bottom:1px solid rgba(247,242,232,.06);}
+    .browser-dots{display:flex;gap:7px;}
+    .browser-dots i{width:11px;height:11px;border-radius:50%;background:rgba(247,242,232,.14);display:block;}
+    .browser-url{flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:rgba(247,242,232,.6);background:rgba(247,242,232,.06);border-radius:8px;padding:6px 14px;}
+    .browser-url .ic{width:12px;height:12px;color:rgba(247,242,232,.45);}
+    .browser-screen img{display:block;width:100%;height:auto;}
+    @media (max-width:768px){.browser-bar{padding:8px 10px}.browser-dots{display:none}}
 </style>
   <meta property="og:site_name" content="LOTBO"/>
   <meta name="twitter:site" content="@Lotboapp"/>
@@ -247,7 +256,7 @@
 <style id="ic-nav-css">.nav-link{display:inline-flex;align-items:center;gap:6px}.nav-link .ic{width:14px;height:14px;opacity:.85}</style>
 </head>
 <body>
-<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-drama" viewBox="0 0 24 24"><path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-drama" viewBox="0 0 24 24"><path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
 
 <nav>
   <a href="/" class="nav-logo">lot<span>bo</span></a>
@@ -338,33 +347,18 @@
 </div>
 
 <div class="map-section reveal">
-  <div class="map-card">
-    <div class="map-bar">
-      <div class="map-search">Port-au-Prince, Haiti</div>
-      <div class="map-time">Esta noite</div>
+  <div class="map-card browser">
+    <div class="browser-bar" aria-hidden="true">
+      <span class="browser-dots"><i></i><i></i><i></i></span>
+      <span class="browser-url"><svg class="ic"><use href="#i-lock"/></svg>app.lotbo.app</span>
+      <span style="width:47px"></span>
     </div>
-    <div class="map-area">
-      <svg viewBox="0 0 620 210" style="position:absolute;inset:0;width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
-        <rect width="620" height="210" fill="#120A05"/>
-        <line x1="0" y1="70" x2="620" y2="70" stroke="#1E1208" stroke-width="1"/>
-        <line x1="0" y1="140" x2="620" y2="140" stroke="#1E1208" stroke-width="1"/>
-        <line x1="155" y1="0" x2="155" y2="210" stroke="#1E1208" stroke-width="1"/>
-        <line x1="310" y1="0" x2="310" y2="210" stroke="#1E1208" stroke-width="1"/>
-        <line x1="465" y1="0" x2="465" y2="210" stroke="#1E1208" stroke-width="1"/>
-      </svg>
-      <div class="map-pin" style="top:22px;left:65px"><div class="pin-dot" style="background:#C8431A;color:white;"><div class="pin-ring" style="color:#C8431A;"></div><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></div><div class="pin-label">Concert</div></div>
-      <div class="map-pin" style="top:60px;left:225px"><div class="pin-dot" style="background:#8C5A40;color:white;"><div class="pin-ring" style="color:#8C5A40;"></div>A</div><div class="pin-label">Expo</div></div>
-      <div class="map-pin" style="top:18px;left:358px"><div class="pin-dot" style="background:#D4A820;color:#0B0603;"><div class="pin-ring" style="color:#D4A820;"></div>M</div><div class="pin-label">Market</div></div>
-      <div class="map-pin" style="top:115px;left:120px"><div class="pin-dot" style="background:#0D0A08;border:1px solid #C8431A;color:#C8431A;"><div class="pin-ring" style="color:#C8431A;"></div>B</div><div class="pin-label">Conf.</div></div>
-      <div class="map-pin" style="top:130px;left:285px"><div class="pin-dot" style="background:#8C5A40;color:white;"><div class="pin-ring" style="color:#8C5A40;"></div>F</div><div class="pin-label">Festival</div></div>
-    </div>
-    <div class="map-pills">
-      <button class="map-pill on" onclick="togglePill(this)">Tudo</button>
-      <button class="map-pill" onclick="togglePill(this)">Cultura</button>
-      <button class="map-pill" onclick="togglePill(this)">Negócios</button>
-      <button class="map-pill" onclick="togglePill(this)">Esporte</button>
-      <button class="map-pill" onclick="togglePill(this)">Grátis</button>
-    </div>
+    <a class="browser-screen" href="https://app.lotbo.app">
+      <picture>
+        <source srcset="/images/app-carte-ordinateur.webp" type="image/webp"/>
+        <img src="/images/app-carte-ordinateur.jpg" alt="O mapa do LOTBO no computador: eventos em Porto Príncipe e a lista «Em destaque»" width="1600" height="900" loading="lazy" decoding="async"/>
+      </picture>
+    </a>
   </div>
 </div>
 
