@@ -257,6 +257,7 @@
 
   </style>
 <style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
+<style id="ic-nav-css">.nav-link{display:inline-flex;align-items:center;gap:6px}.nav-link .ic{width:14px;height:14px;opacity:.85}</style>
 </head>
 <body>
 <svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
@@ -264,11 +265,11 @@
 <nav>
   <a href="/" class="nav-logo">lot<span>bo</span></a>
   <div class="nav-links">
-    <a href="/" class="nav-link">Home</a>
-    <a href="/en/a-propos" class="nav-link">About</a>
-    <a href="/en/faq" class="nav-link">FAQ</a>
-    <a href="/en/contact" class="nav-link">Contact</a>
-    <a href="https://app.lotbo.app" class="nav-link nav-link-app">Open app →</a>
+    <a href="/" class="nav-link"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Home</a>
+    <a href="/en/a-propos" class="nav-link"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>About</a>
+    <a href="/en/faq" class="nav-link"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg>FAQ</a>
+    <a href="/en/contact" class="nav-link"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+    <a href="https://app.lotbo.app" class="nav-link nav-link-app"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Open app →</a>
   </div>
   <div class="nav-actions">
     <div class="lang-switcher">
