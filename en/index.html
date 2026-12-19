@@ -212,7 +212,20 @@
     @media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
     @media(max-width:600px){.features,.quotes,.top-section{padding:64px 20px;}.steps{padding:64px 20px;}footer{padding:48px 20px 24px;}.footer-grid{grid-template-columns:repeat(2,1fr);gap:24px;}}
     @media(max-width:375px){.footer-grid{grid-template-columns:1fr;}}
-  </style>
+  
+    /* Téléphone réel (capture de app.lotbo.app) */
+    .device{position:relative;width:270px;padding:9px;border-radius:48px;background:linear-gradient(145deg,#3a2f27,#0d0805 45%,#241b15);box-shadow:0 50px 120px rgba(0,0,0,.7),0 0 0 1px rgba(247,242,232,.10),inset 0 0 0 2px rgba(0,0,0,.6),0 0 70px rgba(200,67,26,.12);}
+    .device::before,.device::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a211b;}
+    .device::before{left:-3px;top:120px;height:56px;box-shadow:0 70px 0 #2a211b;}
+    .device::after{right:-3px;top:150px;height:80px;}
+    .device-screen{position:relative;border-radius:39px;overflow:hidden;background:#F7F2E8;}
+    .device-screen img{display:block;width:100%;height:auto;}
+    .device-status{height:38px;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 30px;font:600 12px/1 'DM Sans',system-ui,sans-serif;color:#1A1410;}
+    .device-status-i{display:flex;gap:4px;align-items:center;}
+    .device-status-i i{display:block;background:#1A1410;border-radius:2px;}
+    .device-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000;}
+    @media (max-width:768px){.phone-wrap{display:flex!important;}.device{width:230px;}}
+</style>
   <meta property="og:site_name" content="LOTBO"/>
   <meta name="twitter:site" content="@Lotboapp"/>
   <meta name="twitter:image" content="https://lotbo.app/og-home.jpg"/>
@@ -230,7 +243,7 @@
     @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
     @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
   </style>
-<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
+<style id="ic-css">.hero-stat-icon.ic-solo,.sou-badge.ic-solo{color:#fff}.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 <style id="ic-nav-css">.nav-link{display:inline-flex;align-items:center;gap:6px}.nav-link .ic{width:14px;height:14px;opacity:.85}</style>
 </head>
 <body>
@@ -398,22 +411,15 @@
       </div>
     </div>
     <div class="phone-wrap">
-      <div class="phone-shell">
-        <div class="phone-notch"></div>
-        <div class="phone-top"><div class="phone-logo">lot<span>bo</span></div><div class="phone-add">+ Add</div></div>
-        <div class="phone-map">
-          <svg viewBox="0 0 222 165" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg"><rect width="222" height="165" fill="#ddd5c8"/><line x1="0" y1="55" x2="222" y2="55" stroke="#c8bfb4" stroke-width="1"/><line x1="0" y1="110" x2="222" y2="110" stroke="#c8bfb4" stroke-width="1"/><line x1="74" y1="0" x2="74" y2="165" stroke="#c8bfb4" stroke-width="1"/><line x1="148" y1="0" x2="148" y2="165" stroke="#c8bfb4" stroke-width="1"/></svg>
-          <div style="position:absolute;top:24px;left:32px;text-align:center;"><div style="width:26px;height:26px;background:#C8431A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;margin:0 auto;box-shadow:0 4px 10px rgba(200,67,26,.5);"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></div><div style="font-size:8px;color:#1A1410;font-family:'DM Sans',sans-serif;margin-top:3px;">Concert</div></div>
-          <div style="position:absolute;top:47px;left:122px;text-align:center;"><div style="width:26px;height:26px;background:#D4A820;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0B0603;font-size:11px;margin:0 auto;box-shadow:0 4px 10px rgba(212,168,32,.4);">M</div><div style="font-size:8px;color:#1A1410;font-family:'DM Sans',sans-serif;margin-top:3px;">Market</div></div>
+      <div class="device">
+        <div class="device-screen">
+          <div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-status-i"><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:18px;height:9px;border-radius:3px;margin-left:3px"></i></span></div>
+          <picture>
+            <source srcset="/images/app-carte.webp" type="image/webp"/>
+            <img src="/images/app-carte.jpg" alt="The LOTBO map on a phone: events in Port-au-Prince" width="585" height="996" loading="lazy" decoding="async"/>
+          </picture>
+          <div class="device-island"></div>
         </div>
-        <div class="phone-tabs">
-          <div class="phone-tab active"><div class="ico ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></div><div class="lbl">Home</div></div>
-          <div class="phone-tab"><div class="ico ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></div><div class="lbl">Events</div></div>
-          <div class="phone-tab"><div class="phone-fab ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></div><div class="lbl" style="margin-top:4px;">&nbsp;</div></div>
-          <div class="phone-tab"><div class="ico ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></div><div class="lbl">Alerts</div></div>
-          <div class="phone-tab"><div class="ico ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div class="lbl">Profile</div></div>
-        </div>
-        <div class="phone-bottom"></div>
       </div>
     </div>
   </div>
