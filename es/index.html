@@ -530,6 +530,7 @@
   const NEWSLETTER_NET_ERR = "Error de red. Inténtalo de nuevo.";
   const NEWSLETTER_BTN = "Suscribirse al boletín";
   const TOP_EVENTS_LABEL = "eventos";
+  const TOP_VILLES_LABEL = "eventos próximos";
   const TOP_UNAVAILABLE = "Datos no disponibles";
 
   function toggleMobileMenu() {
@@ -616,7 +617,7 @@
           <div class="top-row"${estCelebration ? ' style="background:rgba(212,168,32,0.12);border-radius:8px;padding-left:8px;"' : ''}>
             <span class="top-rank"${estCelebration ? ' style="background:var(--or);color:var(--night);"' : ''}>${estCelebration ? '🏆' : i+1}</span>
             <a class="top-name top-lien" href="https://app.lotbo.app/ville/${encodeURIComponent(v.ville)}">${v.ville}</a>
-            <span class="top-count">${v.count} ${TOP_EVENTS_LABEL}</span>
+            <span class="top-count">${v.count} ${TOP_VILLES_LABEL}</span>
           </div>`;
         }).join('');
         document.getElementById('top-orgs').innerHTML = (data.topCategories||[]).map((c, i) => `
