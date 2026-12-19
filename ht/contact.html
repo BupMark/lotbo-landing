@@ -276,35 +276,35 @@
           <button type="submit" class="form-submit">Voye mesaj →</button>
         </form>
         <p class="form-note">
-          Oswa ekri nou dirèkteman nan <a href="mailto:hello@lotbo.app">hello@lotbo.app</a>
+          Oswa ekri nou dirèkteman nan <a href="mailto:contact@lotbo.app">contact@lotbo.app</a>
         </p>
       </div>
 
       <div class="contact-info">
 
-        <a href="mailto:hello@lotbo.app" class="info-card">
+        <a href="mailto:contact@lotbo.app" class="info-card">
           <span class="info-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
           <div class="info-body">
             <div class="info-label">Email jeneral</div>
-            <div class="info-value">hello@lotbo.app</div>
+            <div class="info-value">contact@lotbo.app</div>
             <div class="info-hint">Pou nenpòt kesyon oswa demann</div>
           </div>
         </a>
 
-        <a href="mailto:hello@lotbo.app?subject=[Partnership]" class="info-card">
+        <a href="mailto:contact@lotbo.app?subject=[Partnership]" class="info-card">
           <span class="info-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span>
           <div class="info-body">
             <div class="info-label">Patenarya</div>
-            <div class="info-value">hello@lotbo.app</div>
+            <div class="info-value">contact@lotbo.app</div>
             <div class="info-hint">Sijè: [Patenarya]</div>
           </div>
         </a>
 
-        <a href="mailto:hello@lotbo.app?subject=[Bug]" class="info-card">
+        <a href="mailto:contact@lotbo.app?subject=[Bug]" class="info-card">
           <span class="info-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg></span>
           <div class="info-body">
             <div class="info-label">Rapòte yon bug</div>
-            <div class="info-value">hello@lotbo.app</div>
+            <div class="info-value">contact@lotbo.app</div>
             <div class="info-hint">Sijè: [Bug]</div>
           </div>
         </a>
@@ -367,7 +367,7 @@
       <div class="faq-rapide-card">
         <div class="faq-rapide-tag"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg> Piblikasyon</div>
         <div class="faq-rapide-q">Evènman mwen an pa pibliye apre 48h?</div>
-        <div class="faq-rapide-a">Tcheke spam ou, lèfini kontakte nou ak tit ak dat evènman an nan <a href="mailto:hello@lotbo.app?subject=[Piblikasyon]">hello@lotbo.app</a>.</div>
+        <div class="faq-rapide-a">Tcheke spam ou, lèfini kontakte nou ak tit ak dat evènman an nan <a href="mailto:contact@lotbo.app?subject=[Piblikasyon]">contact@lotbo.app</a>.</div>
       </div>
 
     </div>
@@ -467,7 +467,7 @@
     const sujet   = document.getElementById('sujet').value;
     const message = document.getElementById('message').value.trim();
     const body    = encodeURIComponent(`Prenon: ${prenom}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:hello@lotbo.app?subject=[${sujet}] Mesaj de ${prenom}&body=${body}`;
+    window.location.href = `mailto:contact@lotbo.app?subject=[${sujet}] Mesaj de ${prenom}&body=${body}`;
   }
 
   const observer = new IntersectionObserver((entries) => {
