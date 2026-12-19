@@ -1,0 +1,18 @@
+// Configuration Cloudflare du site vitrine lotbo.app.
+// Les secrets (clés Stripe, Supabase, Brevo…) ne sont PAS ici : ils se
+// règlent dans le tableau de bord Cloudflare, type « Secret ».
+{
+  "name": "lotbo-landing",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // /faq sert faq.html, /en sert en/index.html (comme cleanUrls sur Vercel)
+    "html_handling": "auto-trailing-slash",
+    // Le Worker ne tourne que si aucun fichier ne correspond (api/ et 404)
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,3 @@
+# Redirections (reprises de vercel.json)
+/legal/confidentialite https://app.lotbo.app/politique-confidentialite 301
+/legal/confidentialite.html https://app.lotbo.app/politique-confidentialite 301
