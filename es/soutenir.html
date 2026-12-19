@@ -256,8 +256,10 @@
     }
 
   </style>
+<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 </head>
 <body>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
 
 <nav>
   <a href="/" class="nav-logo">lot<span>bo</span></a>
@@ -270,55 +272,55 @@
   </div>
   <div class="nav-actions">
     <div class="lang-switcher">
-      <a href="/soutenir" class="lang-item">🇫🇷 FR</a>
-      <a href="/en/soutenir" class="lang-item">🇬🇧 EN</a>
-      <a href="/es/soutenir" class="lang-item active">🇪🇸 ES</a>
-      <a href="/pt/soutenir" class="lang-item">🇧🇷 PT</a>
-      <a href="/ht/soutenir" class="lang-item">🇭🇹 HT</a>
+      <a href="/soutenir" class="lang-item">FR</a>
+      <a href="/en/soutenir" class="lang-item">EN</a>
+      <a href="/es/soutenir" class="lang-item active">ES</a>
+      <a href="/pt/soutenir" class="lang-item">PT</a>
+      <a href="/ht/soutenir" class="lang-item">HT</a>
     </div>
     <a href="/es/soutenir" class="nav-soutenir" aria-label="Apoyar"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Apoyar</span></a>
     <a href="https://app.lotbo.app/login" class="btn-primary">Crear cuenta →</a>
-    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </nav>
 
 <div class="nav-drawer" id="navDrawer">
   <div class="nav-drawer-header">
     <a href="/" class="nav-logo">lot<span>bo</span></a>
-    <button onclick="toggleMobileMenu()" class="nav-drawer-close">✕</button>
+    <button onclick="toggleMobileMenu()" class="nav-drawer-close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="nav-drawer-links">
-    <a href="/" class="nav-drawer-link">🏠 Inicio</a>
-    <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Abrir la app</a>
-    <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Crear cuenta</a>
-    <a href="/es/soutenir" class="nav-drawer-link">♥ Apoyar a LOTBO</a>
+    <a href="/" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Inicio</a>
+    <a href="https://app.lotbo.app" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Abrir la app</a>
+    <a href="https://app.lotbo.app/login" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Crear cuenta</a>
+    <a href="/es/soutenir" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Apoyar a LOTBO</a>
     <div class="nav-drawer-divider"></div>
-    <a href="/es/a-propos" class="nav-drawer-link">ℹ️ Acerca de</a>
-    <a href="/es/faq" class="nav-drawer-link">❓ FAQ</a>
-    <a href="/es/contact" class="nav-drawer-link">✉️ Contacto</a>
+    <a href="/es/a-propos" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Acerca de</a>
+    <a href="/es/faq" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> FAQ</a>
+    <a href="/es/contact" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Contacto</a>
     <div class="nav-drawer-lang">
-      <a href="/soutenir" class="lang-item">🇫🇷 FR</a>
-      <a href="/en/soutenir" class="lang-item">🇬🇧 EN</a>
-      <a href="/es/soutenir" class="lang-item active">🇪🇸 ES</a>
-      <a href="/pt/soutenir" class="lang-item">🇧🇷 PT</a>
-      <a href="/ht/soutenir" class="lang-item">🇭🇹 HT</a>
+      <a href="/soutenir" class="lang-item">FR</a>
+      <a href="/en/soutenir" class="lang-item">EN</a>
+      <a href="/es/soutenir" class="lang-item active">ES</a>
+      <a href="/pt/soutenir" class="lang-item">PT</a>
+      <a href="/ht/soutenir" class="lang-item">HT</a>
     </div>
   </div>
 </div>
 <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
 
 <main class="sou" lang="es">
-  <div class="sou-merci" id="souMerci" hidden role="status">♥ Gracias, hemos recibido tu contribución.</div>
+  <div class="sou-merci" id="souMerci" hidden role="status"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Gracias, hemos recibido tu contribución.</div>
 
   <!-- HERO (clair) -->
   <section class="sou-hero">
     <div class="sou-hero-in">
       <div class="sou-photo">
         <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=75" crossorigin="anonymous" alt="Amigos sentados uno al lado del otro, abrazados, frente al mar" width="1200" height="800"/>
-        <span class="sou-badge">♥ Ansanm</span>
+        <span class="sou-badge ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Ansanm</span>
       </div>
       <div class="sou-txt">
-        <div class="sou-eyebrow">🇭🇹 Nacido en Petit-Goâve · 5 de mayo de 2026</div>
+        <div class="sou-eyebrow">Nacido en Petit-Goâve · 5 de mayo de 2026</div>
         <h1>Juntos, mantenemos <em>LOTBO gratis.</em></h1>
         <p>LOTBO no vive de publicidad ni de comisiones. Tu contribución, aunque sea pequeña, ayuda a pagar lo que lo mantiene en marcha.</p>
         <div class="sou-ctas">
@@ -344,7 +346,7 @@
       <label class="sou-autre"><span>Otro importe</span><input id="souAutre" type="number" inputmode="numeric" min="3" max="500" step="1" placeholder="—"/><span>$</span></label>
       <button type="button" class="sou-payer" id="souPayer">Apoyar a LOTBO · <span id="souMontant">10</span> $</button>
       <div class="sou-erreur" id="souErreur" role="alert"></div>
-      <div class="sou-stripe">🔒 Pago seguro con Stripe</div>
+      <div class="sou-stripe"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Pago seguro con Stripe</div>
       <p class="sou-legal">Tu contribución se paga a Bup Mark Ltd, la empresa que edita LOTBO. No es una donación deducible de impuestos. No da ninguna ventaja ni prioridad en LOTBO. ¿Pagaste por error? Escribe a contact@lotbo.app en un plazo de 14 días y te lo devolvemos. <a href="https://app.lotbo.app/cgu">Artículo 22 de las Condiciones</a></p>
     </div>
   </section>
@@ -411,7 +413,7 @@
       <div class="footer-col-links">
         <a href="/es/a-propos" class="footer-col-link">Acerca de</a>
         <a href="/es/a-propos" class="footer-col-link">Nuestra historia</a>
-        <a href="/es/a-propos" class="footer-col-link">Nacido en Haití 🇭🇹</a>
+        <a href="/es/a-propos" class="footer-col-link">Nacido en Haití</a>
         <a href="/medias-presse" class="footer-col-link">Prensa</a>
         <a href="/rejoins-lotbo" class="footer-col-link">Carreras</a>
       </div>
@@ -425,7 +427,7 @@
         <a href="/charte-organisateurs" class="footer-col-link">Carta de organizadores</a>
         <a href="/devenir-ambassadeur" class="footer-col-link">Convertirse en embajador</a>
         <a href="/supporters" class="footer-col-link">Seguidores Fundadores</a>
-        <a href="/es/soutenir" class="footer-col-link footer-soutenir">♥ Apoyar a LOTBO</a>
+        <a href="/es/soutenir" class="footer-col-link footer-soutenir"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Apoyar a LOTBO</a>
       </div>
     </div>
     <div>
@@ -470,7 +472,7 @@
   </div>
   <div class="footer-bottom">
     <a href="/" class="footer-logo">lot<span>bo</span></a>
-    <div class="footer-note">© 2026 · Nacido en Haití, para todo el mundo 🇭🇹</div>
+    <div class="footer-note">© 2026 · Nacido en Haití, para todo el mundo</div>
   </div>
 </footer>
 

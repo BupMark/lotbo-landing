@@ -178,8 +178,10 @@
     @media (max-width: 768px) { .nav-soutenir { padding: 6px 11px; font-size: 12.5px; } }
     @media (max-width: 420px) { .nav-soutenir { padding: 8px; } .nav-soutenir span { display: none; } .nav-soutenir svg { width: 16px; height: 16px; } }
   </style>
+<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 </head>
 <body>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-earth" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
 
 <nav>
   <a href="/" class="nav-logo">lot<span>bo</span></a>
@@ -193,23 +195,23 @@
   <div class="nav-actions">
     <a href="/soutenir" class="nav-soutenir" aria-label="Soutenir"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg><span>Soutenir</span></a>
     <a href="https://app.lotbo.app/login" class="btn-primary">Créer un compte →</a>
-    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </nav>
 <div class="nav-drawer" id="navDrawer">
   <div class="nav-drawer-header">
     <a href="/" class="nav-logo">lot<span>bo</span></a>
-    <button onclick="toggleMobileMenu()" class="nav-drawer-close">✕</button>
+    <button onclick="toggleMobileMenu()" class="nav-drawer-close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="nav-drawer-links">
-    <a href="/" class="nav-drawer-link">🏠 Accueil</a>
-    <a href="https://app.lotbo.app" class="nav-drawer-link">🗺️ Ouvrir l'app</a>
-    <a href="https://app.lotbo.app/login" class="nav-drawer-link">👤 Créer un compte</a>
-    <a href="/soutenir" class="nav-drawer-link">♥ Soutenir LOTBO</a>
+    <a href="/" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Accueil</a>
+    <a href="https://app.lotbo.app" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Ouvrir l'app</a>
+    <a href="https://app.lotbo.app/login" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Créer un compte</a>
+    <a href="/soutenir" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Soutenir LOTBO</a>
     <div class="nav-drawer-divider"></div>
-    <a href="/a-propos" class="nav-drawer-link">ℹ️ À propos</a>
-    <a href="/faq" class="nav-drawer-link">❓ FAQ</a>
-    <a href="/contact" class="nav-drawer-link">✉️ Contact</a>
+    <a href="/a-propos" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> À propos</a>
+    <a href="/faq" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> FAQ</a>
+    <a href="/contact" class="nav-drawer-link"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Contact</a>
   </div>
 </div>
 <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
@@ -221,7 +223,7 @@
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-inner">
-    <div class="hero-badge">🇭🇹 On recrute</div>
+    <div class="hero-badge">On recrute</div>
     <h1>Rejoins LOTBO</h1>
     <p class="hero-sub">LOTBO ne peut pas encore te payer un salaire fixe. Ce qu'on offre aujourd'hui, c'est une mission réelle, une expérience concrète, et une place dans quelque chose qui grandit.</p>
   </div>
@@ -234,7 +236,7 @@
     <h2 class="section-h2 reveal">Qui cherchons-nous ?</h2>
     <div class="profils-grid">
       <div class="profil-card reveal reveal-delay-1">
-        <div class="profil-emoji">🌍</div>
+        <div class="profil-emoji ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-earth"/></svg></div>
         <h3 class="profil-title">Ambassadeur terrain</h3>
         <p class="profil-desc">Tu es sur le terrain. Tu connais ta ville, ses événements, sa culture. Tu es le pont entre LOTBO et ta communauté locale.</p>
         <div class="profil-tags">
@@ -244,7 +246,7 @@
         </div>
       </div>
       <div class="profil-card reveal reveal-delay-2">
-        <div class="profil-emoji">💻</div>
+        <div class="profil-emoji ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg></div>
         <h3 class="profil-title">Développeur contributeur</h3>
         <p class="profil-desc">Tu codes. Tu veux contribuer à un projet open et en croissance. Tu apportes tes compétences sur des features réelles.</p>
         <div class="profil-tags">
@@ -255,7 +257,7 @@
         </div>
       </div>
       <div class="profil-card reveal reveal-delay-3">
-        <div class="profil-emoji">📱</div>
+        <div class="profil-emoji ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></div>
         <h3 class="profil-title">Community manager / Créateur de contenu</h3>
         <p class="profil-desc">Tu crées du contenu, tu animes des communautés, tu sais parler aux gens. Tu donnes une voix à LOTBO.</p>
         <div class="profil-tags">
@@ -265,7 +267,7 @@
         </div>
       </div>
       <div class="profil-card reveal reveal-delay-4">
-        <div class="profil-emoji">📰</div>
+        <div class="profil-emoji ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-newspaper"/></svg></div>
         <h3 class="profil-title">Journaliste / Correspondant local</h3>
         <p class="profil-desc">Tu écris. Tu couvres des événements. Tu es notre correspondant dans ta ville ou ton pays.</p>
         <div class="profil-tags">
@@ -286,33 +288,33 @@
     <div class="offre-grid">
       <div class="offre-list reveal">
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Expérience réelle et référençable sur ton CV</p>
         </div>
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Réseau LOTBO et partenaires internationaux</p>
         </div>
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Missions freelance rémunérées dès que financement disponible</p>
         </div>
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Priorité sur les premiers postes payés quand LOTBO scale</p>
         </div>
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Statut co-fondateur de communauté</p>
         </div>
         <div class="offre-item">
-          <div class="offre-check">✓</div>
+          <div class="offre-check ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
           <p class="offre-text">Lettre de recommandation sur demande</p>
         </div>
       </div>
       <div class="citation-box reveal">
         <p class="citation-text">"Notre premier ambassadeur terrain est déjà actif en Haïti. Il cartographie les événements locaux, rencontre les organisateurs et représente LOTBO sur le terrain."</p>
-        <span class="citation-badge">🇭🇹 Modèle ambassadeur · Haïti 2026</span>
+        <span class="citation-badge">Modèle ambassadeur · Haïti 2026</span>
       </div>
     </div>
   </div>
@@ -343,10 +345,10 @@
           <label class="form-label" for="profil">Profil *</label>
           <select class="form-select" id="profil" name="profil" required>
             <option value="" disabled selected>Choisis ton profil</option>
-            <option value="Ambassadeur terrain">🌍 Ambassadeur terrain</option>
-            <option value="Développeur">💻 Développeur</option>
-            <option value="Community manager">📱 Community manager</option>
-            <option value="Journaliste">📰 Journaliste</option>
+            <option value="Ambassadeur terrain">Ambassadeur terrain</option>
+            <option value="Développeur">Développeur</option>
+            <option value="Community manager">Community manager</option>
+            <option value="Journaliste">Journaliste</option>
           </select>
         </div>
         <div class="form-field">
@@ -368,7 +370,7 @@
 <section class="cta-section">
   <div class="cta-inner">
     <h2 class="cta-h2">Une place dans quelque chose qui grandit.</h2>
-    <p class="cta-p">LOTBO est né le 5 mai 2026 à Petit-Goâve, Haïti. En quelques semaines, la plateforme couvre 19 pays et 65 villes. Ce n'est que le début.</p>
+    <p class="cta-p">LOTBO est né le 5 mai 2026 à Petit-Goâve, Haïti. Aujourd'hui, la plateforme recense plus de 45 000 événements dans plus de 100 pays. Ce n'est que le début.</p>
     <a href="https://app.lotbo.app" class="cta-link">Ouvrir l'app →</a>
   </div>
 </section>
@@ -380,7 +382,7 @@
       <div class="footer-col-links">
         <a href="/a-propos" class="footer-col-link">À propos</a>
         <a href="/a-propos" class="footer-col-link">Notre histoire</a>
-        <a href="/a-propos" class="footer-col-link">Né en Haïti 🇭🇹</a>
+        <a href="/a-propos" class="footer-col-link">Né en Haïti</a>
         <a href="/medias-presse" class="footer-col-link">Presse</a>
         <a href="/rejoins-lotbo" class="footer-col-link">Carrières</a>
       </div>
@@ -394,7 +396,7 @@
         <a href="/charte-organisateurs" class="footer-col-link">Charte organisateurs</a>
         <a href="/devenir-ambassadeur" class="footer-col-link">Devenir ambassadeur</a>
         <a href="/supporters" class="footer-col-link">Supporteurs Fondateurs</a>
-        <a href="/soutenir" class="footer-col-link footer-soutenir">♥ Soutenir LOTBO</a>
+        <a href="/soutenir" class="footer-col-link footer-soutenir"><svg class="ic" aria-hidden="true"><use href="#i-heart-f"/></svg> Soutenir LOTBO</a>
       </div>
     </div>
     <div>
@@ -439,7 +441,7 @@
   </div>
   <div class="footer-bottom">
     <a href="/" class="footer-logo">lot<span>bo</span></a>
-    <div class="footer-note">© 2026 · Né en Haïti, pour le monde entier 🇭🇹</div>
+    <div class="footer-note">© 2026 · Né en Haïti, pour le monde entier</div>
   </div>
 </footer>
 
@@ -466,7 +468,7 @@
     let body = `Nom : ${nom}\nVille : ${ville}\nPays : ${pays}\nProfil : ${profil}\n\nPourquoi LOTBO me parle :\n${pourquoi}`;
     if (portfolio) body += `\n\nLinkedIn / portfolio : ${portfolio}`;
 
-    window.location.href = `mailto:lotbo@bup-mark.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact@lotbo.app?subject=${subject}&body=${encodeURIComponent(body)}`;
   });
 </script>
 

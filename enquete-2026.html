@@ -110,8 +110,10 @@
 </style>
   <!-- SEO (1er déc. 2026) -->
   <meta name="robots" content="noindex"/>
+<style id="ic-css">.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0;stroke-width:1.9}.ic-solo{color:#C8431A}.ic-solo .ic{width:1em;height:1em;vertical-align:middle}</style>
 </head>
 <body>
+<svg id="ic-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol><symbol id="i-earth" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol></defs></svg>
 
 <div class="pending-banner" id="pending-banner"></div>
 <div class="top-bar">
@@ -126,11 +128,11 @@
 </div>
 
 <div class="hero">
-  <h1 id="hero-title">Aidez-nous à améliorer LOTBO 🌍</h1>
+  <h1 id="hero-title">Aidez-nous à améliorer LOTBO <svg class="ic" aria-hidden="true"><use href="#i-earth"/></svg></h1>
   <p id="hero-sub">2–3 minutes · Anonyme · Aucune bonne ou mauvaise réponse.</p>
 </div>
 <div class="about-card">
-  <div class="about-icon">🌍</div>
+  <div class="about-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-earth"/></svg></div>
   <div class="about-body">
     <div class="about-title" id="about-title">À propos de LOTBO</div>
     <div class="about-text" id="about-text">LOTBO est une plateforme mondiale de découverte d'événements locaux, née en Haïti le 5 mai 2026. Notre mission : connecter les gens aux événements qui comptent près de chez eux. Cette enquête nous aide à mieux comprendre vos besoins.</div>
@@ -145,11 +147,11 @@
   <div class="q-block">
     <div class="q-text" id="q1-text">Comment vous informez-vous des événements locaux ? <span class="required">*</span></div>
     <div class="options" id="q1-opts">
-      <label class="opt"><input type="radio" name="q1" value="bouche" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-a">👥 Bouche à oreille / amis</span></label>
-      <label class="opt"><input type="radio" name="q1" value="facebook" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-b">📱 Facebook / réseaux sociaux</span></label>
-      <label class="opt"><input type="radio" name="q1" value="affiches" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-c">📋 Affiches dans la rue</span></label>
-      <label class="opt"><input type="radio" name="q1" value="radio" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-d">📻 Radio locale</span></label>
-      <label class="opt"><input type="radio" name="q1" value="unknown" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-e">❓ Je ne sais généralement pas</span></label>
+      <label class="opt"><input type="radio" name="q1" value="bouche" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-a"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Bouche à oreille / amis</span></label>
+      <label class="opt"><input type="radio" name="q1" value="facebook" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-b"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg> Facebook / réseaux sociaux</span></label>
+      <label class="opt"><input type="radio" name="q1" value="affiches" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-c"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg> Affiches dans la rue</span></label>
+      <label class="opt"><input type="radio" name="q1" value="radio" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-d"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg> Radio locale</span></label>
+      <label class="opt"><input type="radio" name="q1" value="unknown" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-e"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg> Je ne sais généralement pas</span></label>
       <label class="opt"><input type="radio" name="q1" value="other" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label" id="q1-f">Autre</span></label>
     </div>
   </div>
@@ -185,11 +187,11 @@
     <div class="q-sub" id="q4-sub">Plusieurs réponses possibles</div>
     <div class="options">
       <label class="opt"><input type="checkbox" name="q4" value="info"><span class="opt-box"></span><span class="opt-label" id="q4-a">Je ne sais pas qu'ils existent</span></label>
-      <label class="opt"><input type="checkbox" name="q4" value="transport"><span class="opt-box"></span><span class="opt-label" id="q4-b">🚌 Transport difficile</span></label>
-      <label class="opt"><input type="checkbox" name="q4" value="prix"><span class="opt-box"></span><span class="opt-label" id="q4-c">💰 Prix d'entrée</span></label>
-      <label class="opt"><input type="checkbox" name="q4" value="securite"><span class="opt-box"></span><span class="opt-label" id="q4-d">🔒 Sécurité</span></label>
-      <label class="opt"><input type="checkbox" name="q4" value="seul"><span class="opt-box"></span><span class="opt-label" id="q4-e">👤 Personne pour y aller</span></label>
-      <label class="opt"><input type="checkbox" name="q4" value="temps"><span class="opt-box"></span><span class="opt-label" id="q4-f">⏰ Manque de temps</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="transport"><span class="opt-box"></span><span class="opt-label" id="q4-b"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg> Transport difficile</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="prix"><span class="opt-box"></span><span class="opt-label" id="q4-c"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg> Prix d'entrée</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="securite"><span class="opt-box"></span><span class="opt-label" id="q4-d"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Sécurité</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="seul"><span class="opt-box"></span><span class="opt-label" id="q4-e"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Personne pour y aller</span></label>
+      <label class="opt"><input type="checkbox" name="q4" value="temps"><span class="opt-box"></span><span class="opt-label" id="q4-f">Manque de temps</span></label>
     </div>
   </div>
 
@@ -208,8 +210,8 @@
   <div class="q-block">
     <div class="q-text" id="q6-text">Quel type de téléphone utilisez-vous ?</div>
     <div class="options">
-      <label class="opt"><input type="radio" name="q6" value="android"><span class="opt-box"></span><span class="opt-label">📱 Android</span></label>
-      <label class="opt"><input type="radio" name="q6" value="iphone"><span class="opt-box"></span><span class="opt-label">📱 iPhone</span></label>
+      <label class="opt"><input type="radio" name="q6" value="android"><span class="opt-box"></span><span class="opt-label"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg> Android</span></label>
+      <label class="opt"><input type="radio" name="q6" value="iphone"><span class="opt-box"></span><span class="opt-label"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg> iPhone</span></label>
       <label class="opt"><input type="radio" name="q6" value="basique"><span class="opt-box"></span><span class="opt-label" id="q6-a">Téléphone basique</span></label>
       <label class="opt"><input type="radio" name="q6" value="connexion"><span class="opt-box"></span><span class="opt-label" id="q6-b">Smartphone mais connexion difficile</span></label>
     </div>
@@ -219,11 +221,11 @@
   <div class="q-block">
     <div class="q-text" id="q7-text">Langue préférée pour l'application ? <span class="required">*</span></div>
     <div class="options">
-      <label class="opt"><input type="checkbox" name="q7" value="kreyol" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">🇭🇹 Kreyòl ayisyen</span></label>
-      <label class="opt"><input type="checkbox" name="q7" value="francais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">🇫🇷 Français</span></label>
-      <label class="opt"><input type="checkbox" name="q7" value="anglais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">🇺🇸 Anglais</span></label>
-      <label class="opt"><input type="checkbox" name="q7" value="espagnol" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">🇪🇸 Español</span></label>
-      <label class="opt"><input type="checkbox" name="q7" value="portugais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">🇧🇷 Português</span></label>
+      <label class="opt"><input type="checkbox" name="q7" value="kreyol" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">Kreyòl ayisyen</span></label>
+      <label class="opt"><input type="checkbox" name="q7" value="francais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">Français</span></label>
+      <label class="opt"><input type="checkbox" name="q7" value="anglais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">Anglais</span></label>
+      <label class="opt"><input type="checkbox" name="q7" value="espagnol" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">Español</span></label>
+      <label class="opt"><input type="checkbox" name="q7" value="portugais" onchange="updateProgress()"><span class="opt-box"></span><span class="opt-label">Português</span></label>
     </div>
   </div>
 
@@ -241,8 +243,8 @@
   <div class="q-block">
     <div class="q-text" id="contact-text">Être notifié au lancement officiel de LOTBO ?</div>
     <div class="q-sub" id="contact-sub">Optionnel — aucun spam, données jamais revendues.</div>
-    <input type="email" class="text-input" id="email" placeholder="✉️ Email" style="margin-bottom:10px;">
-    <input type="tel" class="text-input" id="whatsapp" placeholder="📱 WhatsApp">
+    <input type="email" class="text-input" id="email" placeholder="Email" style="margin-bottom:10px;">
+    <input type="tel" class="text-input" id="whatsapp" placeholder="WhatsApp">
   </div>
 
   <!-- Newsletter toggle -->
@@ -274,7 +276,7 @@
 <!-- CONFIRMATION -->
 <div class="confirm-screen" id="confirm-screen">
   <div style="max-width:400px; margin:0 auto;">
-    <div class="confirm-icon">🙏</div>
+    <div class="confirm-icon ic-solo"><svg class="ic" aria-hidden="true"><use href="#i-heart-handshake"/></svg></div>
     <div class="confirm-title" id="confirm-title">Merci beaucoup !</div>
     <div class="confirm-sub" id="confirm-sub">Votre réponse est enregistrée. Vous nous aidez à construire une meilleure plateforme pour votre communauté.</div>
     <div class="cta-row">
@@ -288,14 +290,14 @@
 // ── Traductions ────────────────────────────────────────────────────────────────
 const T = {
   fr: {
-    heroTitle: 'Aidez-nous à améliorer LOTBO 🌍',
+    heroTitle: 'Aidez-nous à améliorer LOTBO',
     heroSub: '2–3 minutes · Anonyme · Aucune bonne ou mauvaise réponse.',
     aboutTitle: 'À propos de LOTBO',
     aboutText: 'LOTBO est une plateforme mondiale de découverte d\'événements locaux, née en Haïti le 5 mai 2026. Notre mission : connecter les gens aux événements qui comptent près de chez eux. Cette enquête nous aide à mieux comprendre vos besoins.',
     labelQ1: 'Comment vous trouvez les événements',
     q1: 'Comment vous informez-vous des événements locaux ?',
-    q1a: '👥 Bouche à oreille / amis', q1b: '📱 Facebook / réseaux sociaux', q1c: '📋 Affiches dans la rue',
-    q1d: '📻 Radio locale', q1e: '❓ Je ne sais généralement pas', q1f: 'Autre',
+    q1a: 'Bouche à oreille / amis', q1b: 'Facebook / réseaux sociaux', q1c: 'Affiches dans la rue',
+    q1d: 'Radio locale', q1e: 'Je ne sais généralement pas', q1f: 'Autre',
     q2: 'Avez-vous déjà raté un événement par manque d\'information ?',
     q2a: 'Oui, souvent', q2b: 'Oui, parfois', q2c: 'Non, jamais',
     labelQ3: 'Intérêt pour LOTBO',
@@ -303,8 +305,8 @@ const T = {
     scaleMin: 'Pas du tout', scaleMax: 'Absolument',
     q4: 'Qu\'est-ce qui vous empêche d\'aller à des événements ?',
     q4sub: 'Plusieurs réponses possibles',
-    q4a: 'Je ne sais pas qu\'ils existent', q4b: '🚌 Transport difficile', q4c: '💰 Prix d\'entrée',
-    q4d: '🔒 Sécurité', q4e: '👤 Personne pour y aller', q4f: '⏰ Manque de temps',
+    q4a: 'Je ne sais pas qu\'ils existent', q4b: 'Transport difficile', q4c: 'Prix d\'entrée',
+    q4d: 'Sécurité', q4e: 'Personne pour y aller', q4f: 'Manque de temps',
     q5: 'Suivre un événement en direct sur téléphone vous intéresserait ?',
     q5a: 'Oui, bonne idée', q5b: 'Peut-être', q5c: 'Non',
     labelQ6: 'Votre profil',
@@ -330,14 +332,14 @@ const T = {
     offlineSaved: 'Fiche enregistrée hors ligne. Envoi automatique dès le retour de la connexion.',
   },
   en: {
-    heroTitle: 'Help us improve LOTBO 🌍',
+    heroTitle: 'Help us improve LOTBO',
     heroSub: '2–3 minutes · Anonymous · No right or wrong answer.',
     aboutTitle: 'About LOTBO',
     aboutText: 'LOTBO is a global platform for discovering local events, born in Haiti on May 5, 2026. Our mission: connect people to the events that matter near them. This survey helps us better understand your needs.',
     labelQ1: 'How you find events',
     q1: 'How do you find out about local events?',
-    q1a: '👥 Word of mouth / friends', q1b: '📱 Facebook / social media', q1c: '📋 Street posters',
-    q1d: '📻 Local radio', q1e: '❓ I usually don\'t know', q1f: 'Other',
+    q1a: 'Word of mouth / friends', q1b: 'Facebook / social media', q1c: 'Street posters',
+    q1d: 'Local radio', q1e: 'I usually don\'t know', q1f: 'Other',
     q2: 'Have you ever missed an event because you didn\'t know about it?',
     q2a: 'Yes, often', q2b: 'Yes, sometimes', q2c: 'No, never',
     labelQ3: 'Interest in LOTBO',
@@ -345,8 +347,8 @@ const T = {
     scaleMin: 'Not at all', scaleMax: 'Absolutely',
     q4: 'What prevents you from attending events?',
     q4sub: 'Multiple answers possible',
-    q4a: 'I don\'t know they exist', q4b: '🚌 Transportation issues', q4c: '💰 Entry price',
-    q4d: '🔒 Safety concerns', q4e: '👤 No one to go with', q4f: '⏰ Lack of time',
+    q4a: 'I don\'t know they exist', q4b: 'Transportation issues', q4c: 'Entry price',
+    q4d: 'Safety concerns', q4e: 'No one to go with', q4f: 'Lack of time',
     q5: 'Would you be interested in following an event live on your phone?',
     q5a: 'Yes, great idea', q5b: 'Maybe', q5c: 'No',
     labelQ6: 'Your profile',
@@ -372,14 +374,14 @@ const T = {
     offlineSaved: "Saved offline. It will be sent automatically once you're back online.",
   },
   es: {
-    heroTitle: 'Ayúdanos a mejorar LOTBO 🌍',
+    heroTitle: 'Ayúdanos a mejorar LOTBO',
     heroSub: '2–3 minutos · Anónimo · No hay respuestas correctas o incorrectas.',
     aboutTitle: 'Acerca de LOTBO',
     aboutText: 'LOTBO es una plataforma mundial de descubrimiento de eventos locales, nacida en Haití el 5 de mayo de 2026. Nuestra misión: conectar a las personas con los eventos que importan cerca de ellas. Esta encuesta nos ayuda a comprender mejor sus necesidades.',
     labelQ1: 'Cómo encuentras eventos',
     q1: '¿Cómo te enteras de los eventos locales?',
-    q1a: '👥 Boca a boca / amigos', q1b: '📱 Facebook / redes sociales', q1c: '📋 Carteles en la calle',
-    q1d: '📻 Radio local', q1e: '❓ Generalmente no sé', q1f: 'Otro',
+    q1a: 'Boca a boca / amigos', q1b: 'Facebook / redes sociales', q1c: 'Carteles en la calle',
+    q1d: 'Radio local', q1e: 'Generalmente no sé', q1f: 'Otro',
     q2: '¿Has perdido algún evento por falta de información?',
     q2a: 'Sí, seguido', q2b: 'Sí, a veces', q2c: 'No, nunca',
     labelQ3: 'Interés en LOTBO',
@@ -387,8 +389,8 @@ const T = {
     scaleMin: 'Para nada', scaleMax: 'Absolutamente',
     q4: '¿Qué te impide ir a eventos?',
     q4sub: 'Varias respuestas posibles',
-    q4a: 'No sé que existen', q4b: '🚌 Transporte difícil', q4c: '💰 Precio de entrada',
-    q4d: '🔒 Seguridad', q4e: '👤 Nadie con quien ir', q4f: '⏰ Falta de tiempo',
+    q4a: 'No sé que existen', q4b: 'Transporte difícil', q4c: 'Precio de entrada',
+    q4d: 'Seguridad', q4e: 'Nadie con quien ir', q4f: 'Falta de tiempo',
     q5: '¿Te interesaría seguir un evento en vivo por teléfono?',
     q5a: 'Sí, buena idea', q5b: 'Quizás', q5c: 'No',
     labelQ6: 'Tu perfil',
@@ -414,14 +416,14 @@ const T = {
     offlineSaved: 'Guardado sin conexión. Se enviará automáticamente cuando vuelva la conexión.',
   },
   pt: {
-    heroTitle: 'Ajude-nos a melhorar o LOTBO 🌍',
+    heroTitle: 'Ajude-nos a melhorar o LOTBO',
     heroSub: '2–3 minutos · Anônimo · Não há respostas certas ou erradas.',
     aboutTitle: 'Sobre o LOTBO',
     aboutText: 'LOTBO é uma plataforma mundial de descoberta de eventos locais, nascida no Haiti em 5 de maio de 2026. Nossa missão: conectar pessoas aos eventos que importam perto delas. Esta pesquisa nos ajuda a entender melhor suas necessidades.',
     labelQ1: 'Como você encontra eventos',
     q1: 'Como você fica sabendo dos eventos locais?',
-    q1a: '👥 Boca a boca / amigos', q1b: '📱 Facebook / redes sociais', q1c: '📋 Cartazes na rua',
-    q1d: '📻 Rádio local', q1e: '❓ Geralmente não sei', q1f: 'Outro',
+    q1a: 'Boca a boca / amigos', q1b: 'Facebook / redes sociais', q1c: 'Cartazes na rua',
+    q1d: 'Rádio local', q1e: 'Geralmente não sei', q1f: 'Outro',
     q2: 'Você já perdeu um evento por falta de informação?',
     q2a: 'Sim, frequentemente', q2b: 'Sim, às vezes', q2c: 'Não, nunca',
     labelQ3: 'Interesse no LOTBO',
@@ -429,8 +431,8 @@ const T = {
     scaleMin: 'De jeito nenhum', scaleMax: 'Com certeza',
     q4: 'O que te impede de ir a eventos?',
     q4sub: 'Várias respostas possíveis',
-    q4a: 'Não sei que existem', q4b: '🚌 Transporte difícil', q4c: '💰 Preço de entrada',
-    q4d: '🔒 Segurança', q4e: '👤 Ninguém para ir junto', q4f: '⏰ Falta de tempo',
+    q4a: 'Não sei que existem', q4b: 'Transporte difícil', q4c: 'Preço de entrada',
+    q4d: 'Segurança', q4e: 'Ninguém para ir junto', q4f: 'Falta de tempo',
     q5: 'Teria interesse em acompanhar um evento ao vivo pelo celular?',
     q5a: 'Sim, boa ideia', q5b: 'Talvez', q5c: 'Não',
     labelQ6: 'Seu perfil',
@@ -456,14 +458,14 @@ const T = {
     offlineSaved: 'Salvo offline. Será enviado automaticamente quando a conexão voltar.',
   },
   ht: {
-    heroTitle: 'Ede nou fè LOTBO pi bon 🌍',
+    heroTitle: 'Ede nou fè LOTBO pi bon',
     heroSub: '2–3 minit · Anonim · Pa gen bon ni move repons.',
     aboutTitle: 'Sou LOTBO',
     aboutText: 'LOTBO se yon platfòm mondyal pou dekouvri evènman lokal, ki fèt ann Ayiti le 5 me 2026. Misyon nou: konekte moun ak evènman ki enpòtan pre yo. Ankèt sa a ede nou pi byen konprann bezwen ou.',
     labelQ1: 'Kijan ou jwenn evènman',
     q1: 'Kijan ou konn sa k ap pase kòm evènman lokal?',
-    q1a: '👥 Bouche à oreille / zanmi', q1b: '📱 Facebook / rezo sosyal', q1c: '📋 Afich nan lari',
-    q1d: '📻 Radyo lokal', q1e: '❓ Mwen pa konn souvan', q1f: 'Lòt',
+    q1a: 'Bouche à oreille / zanmi', q1b: 'Facebook / rezo sosyal', q1c: 'Afich nan lari',
+    q1d: 'Radyo lokal', q1e: 'Mwen pa konn souvan', q1f: 'Lòt',
     q2: 'Ou deja rate yon evènman paske ou pat konnen?',
     q2a: 'Wi, souvan', q2b: 'Wi, pafwa', q2c: 'Non, jamais',
     labelQ3: 'Enterè pou LOTBO',
@@ -471,8 +473,8 @@ const T = {
     scaleMin: 'Non ditou', scaleMax: 'Wi anpil',
     q4: 'Sa ki anpeche ou ale nan evènman?',
     q4sub: 'Plizyè repons possib',
-    q4a: 'Pa konn yo egziste', q4b: '🚌 Transpò difisil', q4c: '💰 Pri antre',
-    q4d: '🔒 Sekirite', q4e: '👤 Pa gen moun pou ale avèk', q4f: '⏰ Manke tan',
+    q4a: 'Pa konn yo egziste', q4b: 'Transpò difisil', q4c: 'Pri antre',
+    q4d: 'Sekirite', q4e: 'Pa gen moun pou ale avèk', q4f: 'Manke tan',
     q5: 'Swiv yon evènman an dirèk sou telefòn enterese ou?',
     q5a: 'Wi, bon lide', q5b: 'Petèt', q5c: 'Non',
     labelQ6: 'Pwofil ou',
