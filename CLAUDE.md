@@ -5,7 +5,9 @@ Landing page statique de LOTBO — /Users/handgod/lotbo-landing/
 URL production : https://lotbo.app
 
 ## Stack
-HTML statique · CSS inline · JS vanilla · Vercel
+HTML statique · CSS inline · JS vanilla · Cloudflare Workers
+(worker « lotbo-landing » : worker.js sert les fichiers et les routes api/, wrangler.jsonc)
+Langues : FR (racine) · en/ · es/ · pt/ · ht/ (kreyòl, code `ht`)
 
 ## Pages existantes
 - index.html — page principale
@@ -39,5 +41,7 @@ HTML statique · CSS inline · JS vanilla · Vercel
 - https://www.instagram.com/lotboapp/
 
 ## Déploiement
-git add → git commit → git push origin main
-(Vercel déploie automatiquement depuis main)
+branche → PR → fusion sur main (seulement quand le fondateur dit « fusionne »)
+(Cloudflare Workers Builds déploie automatiquement depuis main : `npx wrangler deploy`)
+Secrets (Stripe, Supabase, Brevo…) : type « Secret » dans le tableau de bord Cloudflare
+vercel.json n'est plus lu (redirections dans _redirects)
