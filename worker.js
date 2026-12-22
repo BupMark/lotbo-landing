@@ -2,7 +2,7 @@
 //
 // Les pages HTML sont servies directement comme fichiers statiques (voir
 // wrangler.jsonc). Ce Worker ne reçoit que les adresses qui ne correspondent à
-// aucun fichier : il exécute les 5 fonctions du dossier api/ (écrites au départ
+// aucun fichier : il exécute les fonctions du dossier api/ (écrites au départ
 // pour Vercel) grâce à un petit adaptateur, et renvoie la page 404 sinon.
 
 const ROUTES = {
@@ -11,6 +11,7 @@ const ROUTES = {
   '/api/subscribe':               () => import('./api/subscribe.js'),
   '/api/enquete':                 () => import('./api/enquete.js'),
   '/api/partenariat':             () => import('./api/partenariat.js'),
+  '/api/certificat':              () => import('./api/certificat.js'),
 };
 
 // Adresse publique du projet Supabase (pas un secret) : valeur par défaut si
@@ -39,7 +40,7 @@ function versReqNode(request, body) {
   request.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return {
     method: request.method,
-    url: new URL(request.url).pathname,
+    url: new URL(request.url).pathname + new URL(request.url).search,
     headers,
     body: undefined, // les fonctions lisent alors le corps brut (flux ci-dessous)
     on(event, cb) {
@@ -71,6 +72,18 @@ function creerResNode() {
   return res;
 }
 
+// /certificat/LOTBO-2026-XXXXXXXX : la page certificat.html, qui lit le numéro
+// dans l'adresse. Jamais indexée, car elle affiche le nom d'une personne.
+const PAGE_CERTIFICAT = /^\/certificat\/[A-Za-z0-9-]+$/;
+
+async function pageCertificat(request, env) {
+  const r = await env.ASSETS.fetch(new URL('/certificat', request.url));
+  if (!r.ok) return page404(request, env);
+  return new Response(r.body, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-cache' },
+  });
+}
+
 async function page404(request, env) {
   if (env.ASSETS) {
     const r = await env.ASSETS.fetch(new URL('/404.html', request.url));
@@ -90,6 +103,7 @@ export default {
     const chemin = url.pathname.replace(/\/+$/, '') || '/';
     const charger = ROUTES[chemin];
 
+    if (PAGE_CERTIFICAT.test(chemin)) return pageCertificat(request, env);
     if (!charger) return page404(request, env);
 
     try {
