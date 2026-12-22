@@ -15,7 +15,7 @@
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="LOTBO"/>
   <meta property="og:url" content="https://lotbo.app/certificat"/>
-  <meta property="og:image" content="https://lotbo.app/og-home.jpg"/>
+  <meta property="og:image" content="https://lotbo.app/og-certificat.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:site" content="@Lotboapp"/>
   <meta name="robots" content="noindex"/>
@@ -98,12 +98,22 @@
     .cert { position: relative; container-type: inline-size; aspect-ratio: 297/210; background: #F7F2E8 url('/certificat-modele/fond.webp') center/100% 100%; border: 1px solid #E8E0D0; box-shadow: 0 12px 40px rgba(26,20,16,.14); }
     .cert span { position: absolute; white-space: nowrap; line-height: 1; font-weight: 500; }
     .cert svg { position: absolute; }
-    .cert-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 36px; }
+    .cert-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 28px; }
     .cert-btn { font: 500 15px/1.3 'DM Sans', sans-serif; background: #C8431A; color: #fff; border: none; border-radius: 10px; padding: 14px 24px; min-height: 48px; cursor: pointer; }
     .cert-btn:hover { background: #b03815; }
     .cert-btn:disabled { opacity: .65; cursor: default; }
     .cert-btn:focus-visible, .cert-form input:focus-visible { outline: 3px solid #E8620A; outline-offset: 2px; }
-    .cert-msg { font-size: 14px; color: #A83612; }
+    .cert-btn-2 { background: transparent; color: #A83612; box-shadow: inset 0 0 0 1.5px #C8431A; }
+    .cert-btn-2:hover { background: #C8431A; color: #fff; }
+    .cert-partage { margin-bottom: 36px; }
+    .cert-partage h2 { font: 500 15px/1.3 'DM Sans', sans-serif; margin-bottom: 12px; }
+    .cert-liens { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-lien { font: 500 15px/1.3 'DM Sans', sans-serif; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid #B9A98F; border-radius: 10px; background: #fff; color: #1A1410; text-decoration: none; cursor: pointer; }
+    .cert-lien[hidden] { display: none; }
+    .cert-lien:hover { border-color: #C8431A; color: #A83612; }
+    .cert-lien:disabled { opacity: .65; cursor: default; }
+    .cert-lien:focus-visible { outline: 3px solid #E8620A; outline-offset: 2px; }
+    .cert-msg { font-size: 14px; color: #A83612; margin-top: 10px; min-height: 20px; overflow-wrap: anywhere; }
     .cert-infos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 32px; border-top: 1px solid #E8E0D0; padding-top: 28px; }
     .cert-infos dt { font-size: 13px; color: #7A4A33; }
     .cert-infos dd { font-size: 17px; font-weight: 500; overflow-wrap: anywhere; }
@@ -138,7 +148,7 @@
   </style>
   <!-- SEO (1er déc. 2026) -->
   <link rel="canonical" href="https://lotbo.app/certificat"/>
-  <meta name="twitter:image" content="https://lotbo.app/og-home.jpg"/>
+  <meta name="twitter:image" content="https://lotbo.app/og-certificat.jpg"/>
   <style>
     /* Bouton « Soutenir LOTBO » (13 déc. 2026) — identique sur toutes les pages */
     .nav-soutenir { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #E8620A; color: #F7D9C8 !important; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background .2s, color .2s; }
@@ -199,7 +209,20 @@
     <div class="cert" id="cert" role="img" aria-label="Certificat de contribution LOTBO"></div>
     <div class="cert-actions">
       <button type="button" class="cert-btn" id="btnPdf">Télécharger le PDF · Download PDF</button>
-      <span class="cert-msg" id="msgPdf" role="status"></span>
+      <button type="button" class="cert-btn cert-btn-2" id="btnPng">Télécharger l’image PNG · Download PNG</button>
+    </div>
+    <div class="cert-partage">
+      <h2>Partager · Share</h2>
+      <div class="cert-liens">
+        <a id="lkProfil" class="cert-lien" target="_blank" rel="noopener">Ajouter à mon profil LinkedIn</a>
+        <a id="lkPost" class="cert-lien" target="_blank" rel="noopener">Publier sur LinkedIn</a>
+        <a id="lkFacebook" class="cert-lien" target="_blank" rel="noopener">Facebook</a>
+        <a id="lkWhatsapp" class="cert-lien" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="lkX" class="cert-lien" target="_blank" rel="noopener">X</a>
+        <button type="button" class="cert-lien" id="btnImage" hidden>Instagram et autres (image)</button>
+        <button type="button" class="cert-lien" id="btnCopier">Copier le lien</button>
+      </div>
+      <p class="cert-msg" id="msg" role="status"></p>
     </div>
     <dl class="cert-infos">
       <div><dt>Décerné à · Awarded to</dt><dd id="iNom"></dd></div>
