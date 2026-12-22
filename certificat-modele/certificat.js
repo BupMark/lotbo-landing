@@ -141,9 +141,10 @@ function message(texte) { $('msg').textContent = texte }
 
 // Désactive le bouton pendant l'action et affiche `echec` si elle échoue.
 async function occuper(bouton, echec, action) {
-  const libelle = bouton.textContent
+  const zone = bouton.querySelector('span') || bouton // garde l'icône quand il y en a une
+  const libelle = zone.textContent
   bouton.disabled = true
-  bouton.textContent = 'Préparation… · Preparing…'
+  zone.textContent = 'Préparation… · Preparing…'
   message('')
   try {
     await action()
@@ -152,7 +153,7 @@ async function occuper(bouton, echec, action) {
     message(echec)
   }
   bouton.disabled = false
-  bouton.textContent = libelle
+  zone.textContent = libelle
 }
 
 function enregistrer(blob, nom) {
