@@ -79,7 +79,15 @@ const PAGE_CERTIFICAT = /^\/certificat\/[A-Za-z0-9-]+$/;
 async function pageCertificat(request, env) {
   const r = await env.ASSETS.fetch(new URL('/certificat', request.url));
   if (!r.ok) return page404(request, env);
-  return new Response(r.body, {
+  // Les réseaux sociaux partagent l'adresse déclarée dans la page (og:url, canonical) :
+  // elle doit être celle du certificat, avec un titre qui dit ce qu'on partage.
+  const adresse = 'https://lotbo.app' + new URL(request.url).pathname.replace(/\/+$/, '');
+  const html = (await r.text())
+    .replace('property="og:url" content="https://lotbo.app/certificat"', `property="og:url" content="${adresse}"`)
+    .replace('rel="canonical" href="https://lotbo.app/certificat"', `rel="canonical" href="${adresse}"`)
+    .replace(/(property="og:title" content=")[^"]*/, '$1Certificat de contribution — LOTBO')
+    .replace(/(property="og:description" content=")[^"]*/, '$1Certificat délivré par LOTBO pour une contribution à l’enquête terrain. Ouvre le lien pour le vérifier.');
+  return new Response(html, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-cache' },
   });
 }

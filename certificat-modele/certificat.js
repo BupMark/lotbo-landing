@@ -1,8 +1,9 @@
-// Page /certificat/[numéro] : vérifie le certificat, l'affiche et produit le PDF.
-// Le fond (fond.pdf, fond.webp) est le certificat sans ses données ; les textes sont
-// posés dessus aux positions ci-dessous, les mêmes à l'écran et dans le PDF.
+// Page /certificat/[numéro] : vérifie le certificat, l'affiche, le télécharge (PDF ou
+// image PNG) et le partage.
+// Le fond (fond.pdf, fond.webp, fond-hd.webp pour le PNG) est le certificat sans ses données ; les textes sont
+// posés dessus aux positions ci-dessous, les mêmes à l'écran, dans le PDF et dans le PNG.
 // Sources du fond : fichiers du projet, certificats-enqueteurs/sources/.
-// pdf-lib.js (pdf-lib + fontkit, MIT) n'est chargé qu'au clic sur « Télécharger ».
+// pdf-lib.js (pdf-lib + fontkit, MIT) n'est chargé qu'au clic sur « PDF ».
 import { creerQR } from './qr.js'
 
 const L = 297, H = 210 // A4 paysage, en mm
@@ -102,25 +103,121 @@ async function creerPdf(c) {
   return doc.save()
 }
 
-async function telecharger(c) {
-  const bouton = $('btnPdf'), libelle = bouton.textContent
+// Image PNG du certificat, 3508 × 2480 px (A4 à 300 points par pouce).
+async function creerPng(c) {
+  const fond = new Image()
+  fond.src = '/certificat-modele/fond-hd.webp'
+  const t = textes(c)
+  await Promise.all([
+    fond.decode(),
+    document.fonts.load("700 40px 'Certificat Nom'", c.nom_complet),
+    document.fonts.load("500 16px 'DM Sans'", c.lieu),
+    document.fonts.load("400 16px 'DM Sans'", c.id),
+  ])
+  const toile = document.createElement('canvas')
+  toile.width = fond.naturalWidth
+  toile.height = fond.naturalHeight
+  const x = toile.getContext('2d'), mm = toile.width / L
+  x.drawImage(fond, 0, 0)
+  for (const [cle, texte] of Object.entries(t)) {
+    const p = POS[cle], graisse = p.police === 'nom' ? 700 : p.police === 'moyen' ? 500 : 400
+    x.font = `${graisse} 100px ${POLICES[p.police]}`
+    const pt = Math.min(p.pt, p.max / (x.measureText(texte).width / 100 * PT))
+    x.font = `${graisse} ${pt * PT * mm}px ${POLICES[p.police]}`
+    x.fillStyle = p.couleur
+    x.fillText(texte, p.x * mm, p.y * mm)
+  }
+  const q = creerQR(adresse(c.id)), bord = (n) => Math.round(n * QR.c * mm / q.size)
+  x.fillStyle = '#1A1410'
+  for (let l = 0; l < q.size; l++) {
+    for (let k = 0; k < q.size; k++) {
+      if (q.get(l, k)) x.fillRect(Math.round(QR.x * mm) + bord(k), Math.round(QR.y * mm) + bord(l), bord(k + 1) - bord(k), bord(l + 1) - bord(l))
+    }
+  }
+  return new Promise((ok, non) => toile.toBlob((b) => (b ? ok(b) : non(new Error('png'))), 'image/png'))
+}
+
+function message(texte) { $('msg').textContent = texte }
+
+// Désactive le bouton pendant l'action et affiche `echec` si elle échoue.
+async function occuper(bouton, echec, action) {
+  const zone = bouton.querySelector('span') || bouton // garde l'icône quand il y en a une
+  const libelle = zone.textContent
   bouton.disabled = true
-  bouton.textContent = 'Préparation… · Preparing…'
-  $('msgPdf').textContent = ''
+  zone.textContent = 'Préparation… · Preparing…'
+  message('')
   try {
-    const lien = document.createElement('a')
-    lien.href = URL.createObjectURL(new Blob([await creerPdf(c)], { type: 'application/pdf' }))
-    lien.download = `Certificat-${c.id}.pdf`
-    document.body.append(lien)
-    lien.click()
-    lien.remove()
-    setTimeout(() => URL.revokeObjectURL(lien.href), 60000)
+    await action()
   } catch (e) {
-    console.error('[certificat] pdf', e)
-    $('msgPdf').textContent = 'Le PDF n’a pas pu être créé. Vérifie ta connexion et réessaie. · The PDF could not be created. Please try again.'
+    console.error('[certificat]', e)
+    message(echec)
   }
   bouton.disabled = false
-  bouton.textContent = libelle
+  zone.textContent = libelle
+}
+
+function enregistrer(blob, nom) {
+  const lien = document.createElement('a')
+  lien.href = URL.createObjectURL(blob)
+  lien.download = nom
+  document.body.append(lien)
+  lien.click()
+  lien.remove()
+  setTimeout(() => URL.revokeObjectURL(lien.href), 60000)
+}
+
+function preparerTelechargement(c) {
+  const echec = 'Le fichier n’a pas pu être créé. Vérifie ta connexion et réessaie. · The file could not be created. Please try again.'
+  $('btnPdf').addEventListener('click', (e) => occuper(e.currentTarget, echec, async () => {
+    enregistrer(new Blob([await creerPdf(c)], { type: 'application/pdf' }), `Certificat-${c.id}.pdf`)
+  }))
+  $('btnPng').addEventListener('click', (e) => occuper(e.currentTarget, echec, async () => {
+    enregistrer(await creerPng(c), `Certificat-${c.id}.png`)
+  }))
+}
+
+function preparerPartage(c) {
+  const url = adresse(c.id)
+  const texte = 'Mon certificat de contribution à l’enquête terrain LOTBO'
+  const liens = {
+    lkProfil: ['https://www.linkedin.com/profile/add', {
+      startTask: 'CERTIFICATION_NAME', name: 'Certificat de contribution – Enquête terrain LOTBO', organizationName: 'LOTBO',
+      issueYear: c.delivre_le.slice(0, 4), issueMonth: String(Number(c.delivre_le.slice(5, 7))), certUrl: url, certId: c.id,
+    }],
+    lkPost: ['https://www.linkedin.com/sharing/share-offsite/', { url }],
+    lkFacebook: ['https://www.facebook.com/sharer/sharer.php', { u: url }],
+    lkWhatsapp: ['https://wa.me/', { text: texte + ' : ' + url }],
+    lkX: ['https://twitter.com/intent/tweet', { text: texte, url }],
+  }
+  for (const [id, [base, params]] of Object.entries(liens)) {
+    $(id).href = base + '?' + Object.entries(params).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&')
+  }
+
+  $('btnCopier').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      message('Lien copié · Link copied')
+    } catch {
+      message('Copie ce lien · Copy this link : ' + url)
+    }
+  })
+
+  // Feuille de partage du téléphone (Instagram, statut WhatsApp…), avec l'image du certificat.
+  const essai = new File([''], 'c.png', { type: 'image/png' })
+  if (!navigator.canShare || !navigator.canShare({ files: [essai] })) return
+  let fichier = null
+  $('btnImage').hidden = false
+  $('btnImage').addEventListener('click', (e) => occuper(e.currentTarget, 'Le partage n’a pas abouti. Télécharge l’image PNG, puis publie-la. · Sharing failed. Download the PNG image, then post it.', async () => {
+    fichier ||= new File([await creerPng(c)], `Certificat-${c.id}.png`, { type: 'image/png' })
+    try {
+      await navigator.share({ files: [fichier] })
+    } catch (err) {
+      if (err.name === 'AbortError') return // la personne a fermé la feuille de partage
+      // Le navigateur refuse si la préparation a été trop longue après l'appui : un second suffit.
+      if (err.name === 'NotAllowedError') return message('Image prête : appuie encore une fois pour la partager. · Image ready: tap again to share it.')
+      throw err
+    }
+  }))
 }
 
 async function verifier() {
@@ -160,7 +257,8 @@ async function verifier() {
   $('iDate').textContent = t.date
   $('iId').textContent = t.id
   $('resultat').hidden = false
-  $('btnPdf').addEventListener('click', () => telecharger(c))
+  preparerTelechargement(c)
+  preparerPartage(c)
   await dessinerApercu(c)
 }
 
