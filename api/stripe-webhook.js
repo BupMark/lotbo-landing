@@ -76,6 +76,36 @@ async function insertSupporter({ nom, email, palier, montant, stripe_payment_id 
   }
 }
 
+// ── Comptabilité privée de l'admin : chaque paiement devient une recette ───────
+// Aucun nom ni e-mail n'y est recopié. ref_externe évite de compter deux fois un
+// paiement que Stripe annonce plusieurs fois. Un échec ne bloque jamais le webhook.
+async function enregistrerRecette({ montant, devise, description, ref }) {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/comptabilite_recettes?on_conflict=ref_externe`, {
+      method:  'POST',
+      headers: {
+        'Content-Type':  'application/json',
+        'apikey':        process.env.SUPABASE_SERVICE_ROLE_KEY,
+        'Authorization': `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+        'Prefer':        'resolution=ignore-duplicates,return=minimal',
+      },
+      body: JSON.stringify({
+        date_recette: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Port-au-Prince' }).format(new Date()),
+        source:       'Stripe',
+        description,
+        type:         'contribution',
+        montant,
+        devise,
+        ref_externe:  ref,
+      }),
+    });
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+    console.log('[Webhook] ✅ recette enregistrée');
+  } catch (e) {
+    console.error('[Webhook] ❌ recette non enregistrée:', e.message);
+  }
+}
+
 // ── Supabase update email status ───────────────────────────────────────────────
 async function updateEmailStatus({ stripe_payment_id, email_sent, email_error }) {
   const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/supporters?stripe_payment_id=eq.${stripe_payment_id}`;
@@ -328,8 +358,16 @@ export default async function handler(req, res) {
   const amountTotal   = session.amount_total || 0;
   const paymentIntent = session.payment_intent || session.id;
 
-  // Contribution volontaire « Soutenir LOTBO » : pas d'inscription en base
-  if (session.metadata?.type === 'soutien') {
+  const estSoutien = session.metadata?.type === 'soutien';
+  await enregistrerRecette({
+    montant:     amountTotal / 100,
+    devise:      (session.currency || 'usd').toUpperCase(),
+    description: estSoutien ? 'Contribution volontaire (page Soutenir)' : 'Supporteur Fondateur',
+    ref:         paymentIntent,
+  });
+
+  // Contribution volontaire « Soutenir LOTBO » : pas d'inscription dans supporters
+  if (estSoutien) {
     const langue  = session.metadata?.langue || 'fr';
     const montant = Math.round(amountTotal / 100);
     console.log(`[Webhook] soutien | montant: ${montant} $ | langue: ${langue}`);
