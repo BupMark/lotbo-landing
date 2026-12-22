@@ -1,6 +1,7 @@
 api
 emails
 scripts
+supabase
 node_modules
 .gitignore
 CLAUDE.md
