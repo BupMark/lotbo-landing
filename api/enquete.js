@@ -77,11 +77,20 @@ module.exports = async function handler(req, res) {
       contact_email:    email || null,
     }])
 
+    // Une fiche non enregistrée ne doit jamais être annoncée comme sauvegardée : sur une
+    // erreur 5xx, le formulaire la garde sur le téléphone et la renvoie plus tard.
+    if (insertError) {
+      console.error('ENQUETE_TERRAIN_INSERT_ERROR', JSON.stringify(insertError))
+      return res.status(500).json({ success: false, error: 'db_insert_failed' })
+    }
+
     // Incrément non-bloquant + détection objectif/certificat — une fiche terrain
     // ne doit jamais être perdue à cause d'un échec de comptage ou de log
-    if (!insertError && enqueteurId) {
+    if (enqueteurId) {
       try {
-        await supabase.rpc('increment_fiches_total', { p_enqueteur_id: enqueteurId })
+        // supabase.rpc renvoie l'erreur sans la lever : il faut la lire pour la voir
+        const { error: compteurError } = await supabase.rpc('increment_fiches_total', { p_enqueteur_id: enqueteurId })
+        if (compteurError) console.error('INCREMENT_FICHES_TOTAL_ERROR', JSON.stringify(compteurError))
 
         // Points crédités uniquement si l'enquêteur a un compte lié (user_id non null) —
         // un enquêteur candidat/non lié n'a pas de ligne profiles à créditer
