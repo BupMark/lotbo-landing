@@ -495,6 +495,16 @@ function toggleAutreZone(val) {
 async function submitTerrain() {
   if (!profilCurrent) { alert('Choisir le type de répondant avant de continuer.'); return }
 
+  // Sans nom d'enquêteur, la fiche n'est comptée pour personne. On ne bloque pas si la
+  // liste n'a pas pu se charger (hors ligne, première visite) : la fiche passe avant tout.
+  const choixEnqueteur = document.getElementById('enqueteur')
+  if (!choixEnqueteur.value && choixEnqueteur.options.length > 1) {
+    alert('Choisir ton nom dans « Enquêteur » avant d\'enregistrer la fiche.')
+    choixEnqueteur.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    choixEnqueteur.focus()
+    return
+  }
+
   const btn = document.getElementById('terrain-submit')
   const errDiv = document.getElementById('submit-error')
   btn.disabled = true
@@ -662,17 +672,29 @@ updatePendingBanner()
 flushQueue()
 window.addEventListener('online', flushQueue)
 
+// Liste des enquêteurs, gardée sur le téléphone pour pouvoir choisir son nom hors ligne
+const LISTE_KEY = 'lotbo_terrain_enqueteurs'
+function afficherEnqueteurs(liste) {
+  const select = document.getElementById('enqueteur')
+  select.replaceChildren(new Option('Choisir...', ''), ...liste.map(e => {
+    const option = new Option(e.nom_affichage, e.id)
+    option.dataset.genre = e.genre || ''
+    return option
+  }))
+}
+
 fetch('https://app.lotbo.app/api/enqueteurs-publics')
-  .then(r => r.json())
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() })
   .then(data => {
-    const select = document.getElementById('enqueteur')
     const liste = data.enqueteurs || []
-    select.innerHTML = '<option value="">Choisir...</option>' + liste.map(e =>
-      `<option value="${e.id}" data-genre="${e.genre || ''}">${e.nom_affichage}</option>`
-    ).join('')
+    afficherEnqueteurs(liste)
+    try { localStorage.setItem(LISTE_KEY, JSON.stringify(liste.map(({ id, nom_affichage, genre }) => ({ id, nom_affichage, genre })))) } catch {}
   })
   .catch(() => {
-    document.getElementById('enqueteur').innerHTML = '<option value="">Erreur de chargement</option>'
+    let gardee = []
+    try { gardee = JSON.parse(localStorage.getItem(LISTE_KEY) || '[]') } catch {}
+    if (gardee.length) afficherEnqueteurs(gardee)
+    else document.getElementById('enqueteur').innerHTML = '<option value="">Erreur de chargement</option>'
   })
 </script>
 <script>
