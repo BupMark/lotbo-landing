@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>À minuit, tu seras où ?</title>
+</head>
+<body style="margin:0;padding:0;background-color:#1A1410;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Bonne année de la part de LOTBO. Ouvre, minuit fait le tour du monde.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1A1410" style="background-color:#1A1410;">
+<tr><td align="center" style="padding:0 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+<tr><td>
+<a href="https://app.lotbo.app/?fete=nouvel-an" style="text-decoration:none;"><img src="https://lotbo.app/images/voeux-2027.gif" width="600" alt="Bonne année 2027 ! Minuit fait le tour du monde avec LOTBO." style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#F2B33D;font-family:Georgia,serif;font-size:28px;text-align:center;"></a>
+</td></tr>
+<tr><td align="center" style="padding:8px 28px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:bold;font-size:28px;line-height:36px;color:#F7F2E8;">
+{% if contact.GROUPE == "supporteur-es" %}Y tú, ¿dónde estarás a medianoche?{% else %}Et toi, tu seras où à minuit&nbsp;?{% endif %}
+</td></tr>
+<tr><td align="center" style="padding:14px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:26px;color:#F7F2E8;">
+{% if contact.GROUPE == "supporteur-es" %}Creíste en LOTBO desde el principio. Si hoy el mapa se ilumina en el mundo entero, es también gracias a ti. Gracias.{% elif contact.GROUPE == "supporteur" %}Tu as cru en LOTBO dès le début. Si la carte s'allume aujourd'hui dans le monde entier, c'est aussi grâce à toi. Merci.{% elif contact.GROUPE == "newsletter" %}Tu nous suis déjà. En 2027, viens voir tout ce qui se passe autour de toi.{% else %}Merci d'avoir partagé un bout de 2026 avec nous. Pour fêter 2027, plus de 450&nbsp;événements t'attendent dans plus de 100&nbsp;villes.{% endif %}
+</td></tr>
+<tr><td align="center" style="padding:24px 28px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#C8431A" style="background-color:#C8431A;border-radius:999px;">
+<a href="{% if contact.GROUPE == 'membre' %}https://app.lotbo.app/?fete=nouvel-an{% elif contact.GROUPE %}https://app.lotbo.app/{% else %}https://app.lotbo.app/?fete=nouvel-an{% endif %}" style="display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:22px;font-weight:bold;color:#FFFFFF;text-decoration:none;">{% if contact.GROUPE == "supporteur-es" %}Ver lo que ayudaste a crear{% elif contact.GROUPE == "supporteur" %}Voir ce que tu as aidé à créer{% elif contact.GROUPE == "newsletter" %}Ouvrir la carte{% else %}Trouver où fêter{% endif %}</a>
+</td></tr></table>
+</td></tr>
+<tr><td align="center" style="padding:20px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;">
+<a href="https://wa.me/?text=Bonne%20ann%C3%A9e%202027%20!%20Et%20toi%2C%20tu%20seras%20o%C3%B9%20%C3%A0%20minuit%20%3F%20https%3A%2F%2Fapp.lotbo.app%2F%3Ffete%3Dnouvel-an" style="color:#F2B33D;text-decoration:underline;">{% if contact.GROUPE == "supporteur-es" %}Preguntárselo a un amigo por WhatsApp{% else %}Poser la question à un ami sur WhatsApp{% endif %}</a>
+</td></tr>
+<tr><td align="center" lang="ht" style="padding:28px 28px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:17px;line-height:26px;color:#E8B49A;">
+Bòn ane&nbsp;! Nouvo evènman ap tann ou toupatou nan mond lan.
+</td></tr>
+<tr><td align="center" style="padding:10px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#F7F2E8;">
+{% if contact.GROUPE == "supporteur-es" %}Handgod, fundador de LOTBO{% else %}Handgod, fondateur de LOTBO{% endif %}
+</td></tr>
+<tr><td align="center" style="padding:32px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#B9A595;">
+{% if contact.GROUPE == "supporteur-es" %}Recibes este correo porque eres Patrocinador Fundador de LOTBO.{% elif contact.GROUPE == "supporteur" %}Tu reçois cet e-mail parce que tu es Supporteur Fondateur de LOTBO.{% elif contact.GROUPE == "newsletter" %}Tu reçois cet e-mail parce que tu es inscrit à la newsletter LOTBO.{% else %}Tu reçois cet e-mail parce que tu as un compte LOTBO.{% endif %}<br>
+LOTBO, Bup Mark Ltd, Office 12 Initial Business Centre, Wilson Business Park, Manchester M40 8WN, Royaume-Uni<br>
+<a href="{{ unsubscribe }}" style="color:#B9A595;text-decoration:underline;">{% if contact.GROUPE == "supporteur-es" %}Darse de baja{% else %}Se désinscrire{% endif %}</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
